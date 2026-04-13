@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af35",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#201d12",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<title>ADPictures - Booking Wizard</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Header Navigation -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<div class="flex items-center p-4 justify-between max-w-2xl mx-auto w-full">
+<button class="text-slate-900 dark:text-slate-100 flex size-10 items-center justify-center hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center">Book a Session</h1>
+<div class="size-10"></div> <!-- Spacer for balance -->
+</div>
+</header>
+<main class="flex-1 max-w-2xl mx-auto w-full pb-24">
+<!-- Progress Indicator -->
+<div class="flex flex-col items-center gap-3 py-6 px-4">
+<div class="flex w-full items-center justify-center gap-3">
+<div class="h-2 w-8 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+<div class="h-2 w-2 rounded-full bg-primary/20"></div>
+</div>
+<span class="text-xs font-medium uppercase tracking-widest text-primary">Step 1 of 5: Service Selection</span>
+</div>
+<!-- Title Section -->
+<div class="px-4 pb-6">
+<h2 class="text-3xl font-bold leading-tight">Choose Your Service</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-2">Select the photography package that best fits your vision.</p>
+</div>
+<!-- Search and Filter Bar -->
+<div class="px-4 py-3 sticky top-[73px] bg-background-light dark:bg-background-dark z-40">
+<div class="flex flex-col gap-3">
+<label class="flex flex-col w-full">
+<div class="flex w-full items-stretch rounded-lg overflow-hidden border border-primary/20 focus-within:border-primary transition-colors">
+<div class="text-primary/60 flex bg-primary/5 items-center justify-center px-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full border-none bg-primary/5 focus:ring-0 h-12 placeholder:text-slate-500 dark:placeholder:text-slate-400 text-base font-normal" placeholder="Search photography services" value=""/>
+</div>
+</label>
+<div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="px-6 py-2.5 rounded-full bg-primary text-background-dark text-sm font-bold shadow-lg shadow-primary/20 transition-all whitespace-nowrap">All Services</button>
+<button class="px-6 py-2.5 rounded-full bg-primary/5 text-slate-700 dark:text-slate-300 border border-primary/20 hover:border-primary/50 text-sm font-semibold transition-all whitespace-nowrap">Weddings</button>
+<button class="px-6 py-2.5 rounded-full bg-primary/5 text-slate-700 dark:text-slate-300 border border-primary/20 hover:border-primary/50 text-sm font-semibold transition-all whitespace-nowrap">Commercial</button>
+<button class="px-6 py-2.5 rounded-full bg-primary/5 text-slate-700 dark:text-slate-300 border border-primary/20 hover:border-primary/50 text-sm font-semibold transition-all whitespace-nowrap">Portrait</button>
+<button class="px-6 py-2.5 rounded-full bg-primary/5 text-slate-700 dark:text-slate-300 border border-primary/20 hover:border-primary/50 text-sm font-semibold transition-all whitespace-nowrap">Events</button>
+</div>
+</div>
+</div>
+<!-- Service Catalog -->
+<div class="grid grid-cols-1 gap-6 px-4 py-6">
+<!-- Card 1: Wedding -->
+<div class="group relative flex flex-col overflow-hidden rounded-xl border border-primary/10 bg-primary/5 hover:border-primary/40 transition-all duration-300">
+<div class="aspect-[16/9] w-full overflow-hidden">
+<img alt="Wedding Ceremony" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Elegant wedding couple in a garden setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ3POHGreUKkRK_e1JvfKGc47vD-JvEdiGjwbZo5m39KMdZ3mgcWT1acWS18I02YokFwRyKrs7FUEREktyLeb7PAhi1KluhuW3zElxVO7NbOaa63gw-dTJrd2AT3zEDPRRVuv8qTkllqxWKUielp-HD5g8jukeozKc_h5cH9NgVdEiMH5uGeuICu5khlQNQdEQNCLv3wDm8jqOx-UniWgRQY-y863JYTp7-lTIuAbBwh_pGp2nHJ7sRV8khfFWFLtPIstsa0lKJMm8"/>
+</div>
+<div class="flex flex-col p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold">Wedding Premiere</h3>
+<span class="text-primary font-bold">From $2,499</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-6">
+                        Complete coverage of your special day including pre-wedding shoot, high-res digital gallery, and premium album.
+                    </p>
+<div class="flex gap-3">
+<button class="flex-1 bg-primary hover:bg-primary/90 text-background-dark py-3 px-4 rounded-lg font-bold transition-colors">Select Package</button>
+<button class="flex items-center justify-center border border-primary/30 hover:border-primary text-primary px-4 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px] mr-1">compare_arrows</span>
+<span class="text-sm font-semibold">Compare</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Commercial -->
+<div class="group relative flex flex-col overflow-hidden rounded-xl border border-primary/10 bg-primary/5 hover:border-primary/40 transition-all duration-300">
+<div class="aspect-[16/9] w-full overflow-hidden">
+<img alt="Commercial Product" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Professional architectural photography of modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEY4dGUcJgh9P9UunyMH_eJYfGRPxfcSekLC6mtQehARcfqrmPuyRYUZ3dj7jms8ZMSXGIevsDXzMELxhg76qIx59t18VsBJre0uy92NWEtI2dPNzyeTWRy8ZPsVUdkyonDS5VK3tPtDg0J1szRPgRBx1hL5PSl-jPsn8j_gyq9Lxwbblb5I3RRs4SWxj26u-HIhRdlCpsiH0yBlsnGR_XYnra1Rj2uQv52TP48QasR0Z9jKTHOC4oGx-ceiEQENrum6kbN8IOqQLa"/>
+</div>
+<div class="flex flex-col p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold">Commercial &amp; Brand</h3>
+<span class="text-primary font-bold">From $899</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-6">
+                        High-end visuals for your business, architecture, or product catalog designed to elevate your brand identity.
+                    </p>
+<div class="flex gap-3">
+<button class="flex-1 bg-primary hover:bg-primary/90 text-background-dark py-3 px-4 rounded-lg font-bold transition-colors">Select Package</button>
+<button class="flex items-center justify-center border border-primary/30 hover:border-primary text-primary px-4 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px] mr-1">compare_arrows</span>
+<span class="text-sm font-semibold">Compare</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Portrait -->
+<div class="group relative flex flex-col overflow-hidden rounded-xl border border-primary/10 bg-primary/5 hover:border-primary/40 transition-all duration-300">
+<div class="aspect-[16/9] w-full overflow-hidden">
+<img alt="Portrait Session" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Close up artistic portrait of a person" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs58JkenRp6PtwB3beeoJpyLfteEmeq_P_tBDfv3-plyLhilevBbCsfsmKx-ibTEXhBBl-BITXGJ1Bo4sG3_RJSBcPafmmLoXPXyZMjc3S3FMVo4theua-u7WYW2g9QgmUqi9M6Fci1XpevSieW9KR5HLaGMuFwDGCdc3d4L2IlGab-NrTa7MFiH8ArQXmZP7OCbt6iVGz19aVWT2NTs7N0PQQTJ1bQN1cnatHUIluGV0DuQGZc-Sv0lRvE55il23lr1k4W6wmBhh9"/>
+</div>
+<div class="flex flex-col p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold">Signature Portrait</h3>
+<span class="text-primary font-bold">From $350</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 mb-6">
+                        Personalized portrait sessions for individuals or families. Includes professional retouching and studio access.
+                    </p>
+<div class="flex gap-3">
+<button class="flex-1 bg-primary hover:bg-primary/90 text-background-dark py-3 px-4 rounded-lg font-bold transition-colors">Select Package</button>
+<button class="flex items-center justify-center border border-primary/30 hover:border-primary text-primary px-4 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px] mr-1">compare_arrows</span>
+<span class="text-sm font-semibold">Compare</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-background-light dark:bg-background-dark border-t border-primary/10 max-w-2xl mx-auto w-full">
+<div class="flex gap-2 px-4 pb-6 pt-2">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-[10px] font-medium leading-normal tracking-wider uppercase">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">calendar_month</span>
+<p class="text-[10px] font-medium leading-normal tracking-wider uppercase">Bookings</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">photo_library</span>
+<p class="text-[10px] font-medium leading-normal tracking-wider uppercase">Gallery</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-[10px] font-medium leading-normal tracking-wider uppercase">Profile</p>
+</a>
+</div>
+</nav>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

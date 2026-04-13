@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#cbb77f",
+                        "surface-tint": "#d4af35",
+                        "on-primary-fixed-variant": "#574500",
+                        "outline": "#99907b",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-container": "#224288",
+                        "secondary-fixed": "#f7e1a6",
+                        "on-surface": "#eae2d4",
+                        "surface-variant": "#333024",
+                        "tertiary-container": "#95b1ff",
+                        "on-tertiary-fixed": "#001848",
+                        "tertiary-fixed": "#dae2ff",
+                        "on-secondary-fixed": "#241a00",
+                        "on-tertiary": "#012b72",
+                        "primary-container": "rgba(212, 175, 53, 0.05)",
+                        "secondary-container": "#56481b",
+                        "secondary-fixed-dim": "#dac58c",
+                        "surface-container": "#28251a",
+                        "primary": "#d4af35",
+                        "background": "#201d12",
+                        "error-container": "#93000a",
+                        "on-background": "#eae2d4",
+                        "on-secondary": "#3c2f04",
+                        "on-primary-container": "#d4af35",
+                        "surface": "#201d12",
+                        "primary-fixed-dim": "#e9c347",
+                        "surface-container-low": "#201d12",
+                        "surface-bright": "#322f23",
+                        "tertiary": "#becdff",
+                        "error": "#ffb4ab",
+                        "secondary": "#dac58c",
+                        "on-primary": "#201d12",
+                        "outline-variant": "rgba(212, 175, 53, 0.2)",
+                        "surface-container-high": "#333024",
+                        "inverse-primary": "#735c00",
+                        "inverse-on-surface": "#343027",
+                        "surface-container-lowest": "#15130b",
+                        "on-surface-variant": "#d0c6af",
+                        "on-secondary-fixed-variant": "#544519",
+                        "on-tertiary-fixed-variant": "#24438a",
+                        "on-error": "#690005",
+                        "surface-dim": "#1a180f",
+                        "surface-container-highest": "#3e3a2e",
+                        "on-primary-fixed": "#241a00",
+                        "inverse-surface": "#eae2d4",
+                        "primary-fixed": "#ffe088",
+                        "tertiary-fixed-dim": "#b2c5ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .luxury-gradient {
+            background: radial-gradient(circle at top right, rgba(212, 175, 53, 0.12), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(212, 175, 53, 0.08), transparent 40%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col luxury-gradient">
+<!-- Top Navigation Anchor (Manual suppression of full shell for task focus) -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 h-16 backdrop-blur-md bg-[#201d12]/60">
+<button class="text-primary transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<span class="text-primary font-bold tracking-widest text-xl uppercase">ADPICTURES</span>
+<div class="w-6"></div> <!-- Spacer for balance -->
+</header>
+<main class="flex-grow flex flex-col px-8 pt-24 pb-12">
+<!-- Hero Section -->
+<section class="mb-10 mt-4 relative">
+<div class="absolute -top-12 -left-12 w-48 h-48 rounded-full border border-primary/10 pointer-events-none"></div>
+<h1 class="text-[30px] font-bold tracking-tight text-on-surface leading-tight">
+                Join the <br/>
+<span class="text-primary">Portfolio.</span>
+</h1>
+<p class="text-on-surface-variant text-sm mt-3 max-w-[240px] leading-relaxed">Choose your preferred method to join the world's most exclusive photography network.</p>
+</section>
+<!-- Sign Up Form -->
+<div class="space-y-6">
+<!-- Full Name -->
+<div class="flex p-1 bg-surface-container rounded-lg mb-4">
+<button class="flex-1 py-2 text-[10px] uppercase tracking-widest font-bold rounded-md bg-primary text-on-primary transition-all" id="toggle-email">
+        Email
+    </button>
+<button class="flex-1 py-2 text-[10px] uppercase tracking-widest font-bold text-on-surface-variant hover:text-primary transition-all" id="toggle-phone">
+        Phone
+    </button>
+</div><div class="group" id="email-field-container">
+<label class="block text-[10px] uppercase tracking-widest font-medium text-primary mb-2">Full Name</label>
+<div class="relative">
+<input class="w-full bg-primary-container border border-outline-variant rounded-lg py-4 px-5 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-neutral-600" placeholder="ALEXANDER VOGUE" type="text"/>
+</div>
+</div>
+<!-- Email Address -->
+<div class="group hidden">
+<label class="block text-[10px] uppercase tracking-widest font-medium text-primary mb-2">Email Address</label>
+<div class="relative">
+<input class="w-full bg-primary-container border border-outline-variant rounded-lg py-4 px-5 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-neutral-600" placeholder="ALEX@STUDIO.COM" type="email"/>
+</div>
+</div>
+<!-- Phone Number -->
+<div class="group" id="phone-field-container">
+<label class="block text-[10px] uppercase tracking-widest font-medium text-primary mb-2">Phone Number</label>
+<div class="relative">
+<input class="w-full bg-primary-container border border-outline-variant rounded-lg py-4 px-5 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-neutral-600" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+<!-- Password -->
+<div class="group">
+<label class="block text-[10px] uppercase tracking-widest font-medium text-primary mb-2">Password</label>
+<div class="relative">
+<input class="w-full bg-primary-container border border-outline-variant rounded-lg py-4 px-5 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-neutral-600" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Terms -->
+<div class="flex items-start gap-3 py-2">
+<div class="mt-1 h-4 w-4 rounded border border-primary/30 bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-primary" data-icon="check" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<p class="text-[11px] text-neutral-400 leading-relaxed">
+                    I agree to the <span class="text-primary underline">Terms of Service</span> and <span class="text-primary underline">Privacy Policy</span>.
+                </p>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary text-on-primary font-bold py-5 rounded-lg shadow-[0_4px_20px_rgba(212,175,53,0.3)] active:scale-[0.98] transition-transform text-sm uppercase tracking-widest">
+                Create Account
+            </button>
+</div>
+<!-- Social Proof/Alternative -->
+<div class="mt-12 space-y-6">
+<div class="flex items-center gap-4">
+<div class="h-[1px] flex-grow bg-primary/10"></div>
+<span class="text-[10px] uppercase tracking-[0.2em] text-neutral-500">Or continue with</span>
+<div class="h-[1px] flex-grow bg-primary/10"></div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 border border-outline-variant rounded-lg py-4 bg-primary-container hover:bg-primary/5 transition-colors">
+<img alt="Google" class="w-5 h-5" data-alt="clean vector google logo with multi-color G icon on transparent background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcXddbtI9miX9UoQSKs9-f2plHYXEVNkmSmfNPCo2Hht2W78x7MUm8cE4mXTjBuLMtifbAZIMrP0cFNf3PdiddSTIgegFISIYDqHPdBZabYvSpd4yPWYy6MqnYoykrcYY_F3SgwBhwDs9r8ofWBj2GRn0NesmJOYEAi3N3e-AFuLcJJRb1kfQEEYMsKr_c4QV7TQjuvhb-5EaHiVzjUgL7ElrGgXCbrdHscLJQtIfepezaS14SZdwz8BSIzuQY5_kVItDmHcKhDoVp"/>
+<span class="text-[10px] font-bold uppercase tracking-widest">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 border border-outline-variant rounded-lg py-4 bg-primary-container hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="apple">ios</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Apple</span>
+</button>
+</div>
+</div>
+<!-- Login Link -->
+<footer class="mt-auto pt-10 text-center">
+<p class="text-sm text-neutral-400">
+                Already part of the studio? 
+                <a class="text-primary font-bold ml-1 hover:opacity-80 transition-opacity" href="#">Log in</a>
+</p>
+</footer>
+</main>
+<!-- Visual Embellishment -->
+<div class="fixed bottom-0 right-0 pointer-events-none opacity-20">
+<div class="w-64 h-64 rounded-full border-[1px] border-primary translate-x-1/2 translate-y-1/2"></div>
+<div class="w-48 h-48 rounded-full border-[1px] border-primary translate-x-1/4 translate-y-1/4"></div>
+</div>
+</body></html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af35",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#201d12",
+                        "annotation-blue": "#3b82f6"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .watermark {
+            pointer-events: none;
+            opacity: 0.2;
+            transform: rotate(-30deg);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<div class="flex flex-col min-h-screen max-w-md mx-auto relative">
+<!-- TopAppBar -->
+<header class="flex items-center bg-background-light dark:bg-background-dark p-4 sticky top-0 z-50 border-b border-primary/10">
+<button class="flex items-center justify-center p-2 text-slate-900 dark:text-slate-100">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center">23 / 47</h2>
+<button class="px-3 py-1 text-primary font-bold hover:bg-primary/10 rounded-lg transition-colors">
+                Done
+            </button>
+</header>
+<!-- Product Photo Section (Top 65%) -->
+<main class="relative w-full aspect-[9/14] bg-neutral-200 dark:bg-neutral-800 overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="High-end professional product photo of a watch" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCX_-ZAnlx3sox3gOsOm_ECpr65YtrSjeKlxyUhdikWZBDMgB7vYqRcQmsHjw31iJeRWuG3Dj4XV1aq7QCYpbPD7Y6JpqSgk9YrtJTk1GmoS0wWuI3nkk7x5U27IJvzaC9v-f3oR42slNJ7UG7xclTUAdA4iYPTDddRXblfijTZQ656qDlN3Ne-cSC2-qjc5mKPyWmj6ijXjSGcyvJsdjR-_m6EAYTYk26YfUMf7A3SY-SBTPiFbsvJVxMwr7VhM58WtQw7QaK3bH3k');">
+<!-- Watermark Overlay -->
+<div class="absolute inset-0 flex items-center justify-center overflow-hidden">
+<div class="watermark text-6xl font-black whitespace-nowrap select-none text-slate-400 dark:text-slate-500">
+                        AD PICTURES AD PICTURES AD PICTURES
+                    </div>
+</div>
+</div>
+<!-- Annotation Pins -->
+<!-- Pin 1 -->
+<div class="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-8 h-8 bg-annotation-blue/40 animate-ping rounded-full"></div>
+<div class="z-10 bg-annotation-blue text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shadow-lg border-2 border-white">
+                        1
+                    </div>
+</div>
+</div>
+<!-- Pin 2 -->
+<div class="absolute top-2/3 right-1/4 translate-x-1/2 -translate-y-1/2">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-8 h-8 bg-annotation-blue/40 animate-ping rounded-full"></div>
+<div class="z-10 bg-annotation-blue text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shadow-lg border-2 border-white ring-2 ring-primary">
+                        2
+                    </div>
+</div>
+</div>
+</main>
+<!-- Comments Panel (White Card style) -->
+<section class="flex-1 bg-white dark:bg-neutral-900 rounded-t-xl -mt-4 z-20 shadow-2xl p-4 pb-24">
+<div class="w-12 h-1 bg-slate-300 dark:bg-slate-700 rounded-full mx-auto mb-6"></div>
+<h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">chat_bubble</span>
+                Comments
+            </h3>
+<!-- Comment Thread -->
+<div class="space-y-6">
+<!-- Sara K. Comment -->
+<div class="flex gap-3">
+<div class="w-10 h-10 rounded-full bg-cover bg-center border border-primary/20 shrink-0" data-alt="Portrait of Sara K." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuALCyyVwhFJtNa-z9TwMT70oOvew50475nUXHuskjnXIvMQq6siIzyCqX4cvQfq_DYD7etdFWJKj7onv7RJVp1DhdgBZeg2_ooDT9COSvtGI00ZREDSIeuhs5bMDG6raZwO_OtSMIW_Q7lO8zG17758e69nfMhYsPndot39W8f2ks9tGfiWKYMHIo3lAy1TSb96KVpENHQ4YSkK2xQ-LSguU7K3WJU7eBQmW2vET4F-anZyUp3M6KaWTHxvUByJRs9zuoVzHUgGNNhd');"></div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-bold text-sm">Sara K.</span>
+<span class="text-xs text-slate-500">2h ago</span>
+</div>
+<p class="text-sm mt-1 leading-relaxed text-slate-700 dark:text-slate-300">
+                            Could we make the lighting a bit warmer on the left side? It feels slightly too clinical for this luxury brand.
+                        </p>
+</div>
+</div>
+<!-- Marcus A. Response -->
+<div class="flex gap-3 ml-6 border-l-2 border-primary/10 pl-4">
+<div class="w-10 h-10 rounded-full bg-cover bg-center border border-primary/20 shrink-0" data-alt="Portrait of Marcus A." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAGHLele8TmxniZjGxDdz4wk7kqhCX4jPPLK5oWwMORNOQ5IK99WriBLl3jgu3C9qquRldkViS3o1oXEX4utVafTE5FqKM4sQebB9dALOECsd4TXfgMVq_e6LKKvOz0XnsvoJ0ELBGLnnEX3tBbMy7NmgDZ9EqTyo5iz5rNZLGcMxSQivTRescZ-dBzkzqDkNKUgNrTt5zSwMUPjnsDz8lzWFsxQWFdxFbbzZL971qrzjrv65RmUbNNWWQrYKVBCrx9N-kLkurKSiWd');"></div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-bold text-sm text-primary">Marcus A. (Photographer)</span>
+<span class="text-xs text-slate-500">1h ago</span>
+</div>
+<p class="text-sm mt-1 leading-relaxed text-slate-700 dark:text-slate-300">
+                            Sure, I can adjust the post-processing for that area. Check <span class="text-annotation-blue font-semibold">pin 2</span>, I've highlighted the zone where I'll add the warmth.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Text Input Bar -->
+<div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-4 bg-background-light dark:bg-background-dark border-t border-primary/10 z-30">
+<div class="flex items-center gap-3 bg-white dark:bg-neutral-800 rounded-full px-4 py-2 border border-slate-200 dark:border-neutral-700">
+<button class="text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-sm py-1 placeholder:text-slate-400 dark:placeholder:text-slate-600" placeholder="Add a comment or pin..." type="text"/>
+<button class="bg-primary text-background-dark w-8 h-8 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] font-bold">send</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

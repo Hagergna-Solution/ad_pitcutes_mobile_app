@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Review &amp; Payment - AD Pictures</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af35",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#201d12",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen pb-32">
+<!-- Top App Bar -->
+<nav class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-primary/10">
+<div class="flex items-center p-4 justify-between">
+<div class="text-slate-900 dark:text-slate-100 flex size-12 shrink-0 items-center cursor-pointer">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12">Review &amp; Payment</h2>
+</div>
+<!-- Progress Steps -->
+<div class="flex w-full flex-row items-center justify-center gap-3 py-4">
+<div class="h-2 w-2 rounded-full bg-primary/30"></div>
+<div class="h-2 w-2 rounded-full bg-primary/30"></div>
+<div class="h-2 w-2 rounded-full bg-primary/30"></div>
+<div class="h-2 w-2 rounded-full bg-primary/30"></div>
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+</div>
+</nav>
+<main class="max-w-md mx-auto px-4">
+<!-- Section Header -->
+<h3 class="text-slate-900 dark:text-slate-100 tracking-tight text-2xl font-bold leading-tight pb-4 pt-6">Your Booking Summary</h3>
+<!-- Summary Card -->
+<div class="mb-6 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-lg bg-white dark:bg-primary/5 border border-primary/10 overflow-hidden">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Professional camera equipment in a studio setting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCvmXlkUUrt_ziL8MGxIV2pJeD8205cIfEmvwd1ZtS0OFOOr31FgR1CdoAo04HvaDD6uHjGRAVQUOxWIbot55wxgTzfnLSdoVNyrYpFG0F5vMF6loNXqYf1RpQ_I4tEhrMwU1cIDPHNE1LufARLF3aAUT_fK8v1LL6sljqY_w-MjKS4yV0bJ09q6fET92o_1mNYIKHSJCrMDDeBRIZHAu9QGNGg9d7xZ3wxsR6d9DOBr3JDwIvORUjdib-fWZ-UP99_c6fGsvD_i2Yq");'></div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-5 px-5">
+<p class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight">AD Pictures - Photography Session</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-primary text-sm">stars</span>
+<p class="text-slate-600 dark:text-primary/70 text-sm font-medium">Professional high-end photography</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Details List -->
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center py-2 border-b border-primary/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary/60">camera</span>
+<p class="text-slate-500 dark:text-primary/60 text-sm font-medium">Service</p>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-sm font-semibold">Professional Photoshoot</p>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-primary/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary/60">calendar_today</span>
+<p class="text-slate-500 dark:text-primary/60 text-sm font-medium">Date</p>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-sm font-semibold">Oct 24, 2023</p>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-primary/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary/60">schedule</span>
+<p class="text-slate-500 dark:text-primary/60 text-sm font-medium">Duration</p>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-sm font-semibold">4 Hours</p>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-primary/5">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary/60">location_on</span>
+<p class="text-slate-500 dark:text-primary/60 text-sm font-medium">Location</p>
+</div>
+<p class="text-slate-900 dark:text-slate-100 text-sm font-semibold">Bole, Addis Ababa</p>
+</div>
+<div class="flex justify-between items-center py-4 mt-2 bg-primary/5 rounded-lg px-4 border border-primary/20">
+<p class="text-slate-900 dark:text-slate-100 font-bold">Total Amount</p>
+<p class="text-primary text-xl font-bold">ETB 11,850</p>
+</div>
+</div>
+<!-- Payment Options -->
+<h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold mb-4">Payment Options</h3>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<label class="relative cursor-pointer">
+<input checked="" class="peer sr-only" name="payment_plan" type="radio" value="full"/>
+<div class="p-4 border-2 border-primary/20 rounded-xl bg-white dark:bg-primary/5 peer-checked:border-primary peer-checked:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-primary mb-2">payments</span>
+<p class="font-bold text-sm">Pay in Full</p>
+<p class="text-xs text-slate-500 dark:text-primary/60 mt-1">ETB 11,850</p>
+</div>
+<div class="absolute top-2 right-2 hidden peer-checked:block">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+</div>
+</label>
+<label class="relative cursor-pointer">
+<input class="peer sr-only" name="payment_plan" type="radio" value="deposit"/>
+<div class="p-4 border-2 border-primary/20 rounded-xl bg-white dark:bg-primary/5 peer-checked:border-primary peer-checked:bg-primary/10 transition-all">
+<span class="material-symbols-outlined text-primary mb-2">savings</span>
+<p class="font-bold text-sm">50% Now</p>
+<p class="text-xs text-slate-500 dark:text-primary/60 mt-1">ETB 5,925</p>
+</div>
+<div class="absolute top-2 right-2 hidden peer-checked:block">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+</div>
+</label>
+</div>
+<!-- Payment Providers -->
+<h3 class="text-slate-900 dark:text-slate-100 text-xl font-bold mb-4">Select Provider</h3>
+<div class="space-y-3 mb-8">
+<div class="flex items-center justify-between p-4 bg-white dark:bg-primary/5 border border-primary/10 rounded-xl">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center font-bold text-primary italic">Chapa</div>
+<div>
+<p class="font-bold">Chapa Payment</p>
+<p class="text-xs text-slate-500 dark:text-primary/60">Fast &amp; Secure Checkout</p>
+</div>
+</div>
+<input class="text-primary focus:ring-primary h-5 w-5 bg-transparent border-primary/40" name="provider" type="radio"/>
+</div>
+<div class="flex items-center justify-between p-4 bg-white dark:bg-primary/5 border border-primary/10 rounded-xl">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-[#24a1e0]/20 flex items-center justify-center font-bold text-[#24a1e0] italic">tele</div>
+<div>
+<p class="font-bold">Telebirr</p>
+<p class="text-xs text-slate-500 dark:text-primary/60">Mobile Money</p>
+</div>
+</div>
+<input checked="" class="text-primary focus:ring-primary h-5 w-5 bg-transparent border-primary/40" name="provider" type="radio"/>
+</div>
+</div>
+<!-- Contract Notice Box -->
+<div class="p-4 bg-primary/10 border-l-4 border-primary rounded-r-lg mb-8">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary">info</span>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-primary">Important Contract Notice</p>
+<p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                        By proceeding with the payment, you agree to our standard photography contract including cancellation policies and image rights.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom Bar -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light dark:bg-background-dark border-t border-primary/20 z-50">
+<div class="max-w-md mx-auto">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-3 transition-colors shadow-lg">
+<span class="material-symbols-outlined">draw</span>
+<span>Sign &amp; Pay ETB 11,850</span>
+</button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af35",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#201d12",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<title>AD Pictures - Booking</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 flex flex-col bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md">
+<div class="flex items-center p-4 justify-between">
+<div class="text-slate-900 dark:text-slate-100 flex size-12 shrink-0 items-center justify-start cursor-pointer">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1">Booking</h2>
+<div class="size-12 flex items-center justify-end">
+<span class="material-symbols-outlined text-2xl text-primary">info</span>
+</div>
+</div>
+<!-- Progress Indicator -->
+<div class="flex flex-col gap-3 p-4 pt-0">
+<div class="flex gap-6 justify-between items-end">
+<div class="flex flex-col">
+<p class="text-primary text-xs font-bold uppercase tracking-wider">Step 2 of 4</p>
+<p class="text-slate-900 dark:text-slate-100 text-base font-semibold">Select Date</p>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">50% Complete</p>
+</div>
+<div class="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-800">
+<div class="h-full rounded-full bg-primary" style="width: 50%;"></div>
+</div>
+</div>
+</header>
+<main class="flex flex-col gap-6 p-4">
+<!-- Month Calendar -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-1">
+<button class="flex size-10 items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">chevron_left</span>
+</button>
+<p class="text-slate-900 dark:text-slate-100 text-lg font-bold">March 2026</p>
+<button class="flex size-10 items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<!-- Weekdays -->
+<div class="flex h-10 items-center justify-center text-xs font-bold text-slate-400">S</div>
+<div class="flex h-10 items-center justify-center text-xs font-bold text-slate-400">M</div>
+<div class="flex h-10 items-center justify-center text-xs font-bold text-slate-400">T</div>
+<div class="flex h-10 items-center justify-center text-xs font-bold text-slate-400">W</div>
+<div class="flex h-10 items-center justify-center text-xs font-bold text-slate-400">T</div>
+<div class="flex h-10 items-center justify-center text-xs font-bold text-slate-400">F</div>
+<div class="flex h-10 items-center justify-center text-xs font-bold text-slate-400">S</div>
+<!-- Row 1 -->
+<div class="h-12 w-full col-start-1"></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-400 cursor-not-allowed text-sm">1</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-400 cursor-not-allowed text-sm">2</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-900 dark:text-slate-100 hover:bg-primary/10 text-sm font-medium">3</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-900 dark:text-slate-100 hover:bg-primary/10 text-sm font-medium">4</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg bg-primary text-background-dark text-sm font-bold shadow-lg shadow-primary/20">5</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-900 dark:text-slate-100 hover:bg-primary/10 text-sm font-medium">6</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-900 dark:text-slate-100 hover:bg-primary/10 text-sm font-medium">7</button></div>
+<!-- Row 2 -->
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-900 dark:text-slate-100 hover:bg-primary/10 text-sm font-medium">8</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-300 dark:text-slate-600 line-through cursor-not-allowed text-sm">9</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-300 dark:text-slate-600 line-through cursor-not-allowed text-sm">10</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-900 dark:text-slate-100 hover:bg-primary/10 text-sm font-medium">11</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-900 dark:text-slate-100 hover:bg-primary/10 text-sm font-medium">12</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-900 dark:text-slate-100 hover:bg-primary/10 text-sm font-medium">13</button></div>
+<div class="h-12 w-full flex items-center justify-center"><button class="size-10 rounded-lg text-slate-900 dark:text-slate-100 hover:bg-primary/10 text-sm font-medium">14</button></div>
+</div>
+</section>
+<!-- Available Slots Heading -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight">Available Slots</h3>
+<span class="text-primary text-sm font-medium">Thursday, Mar 5</span>
+</div>
+<!-- Time Slot Grid -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Slot: Selected -->
+<button class="flex flex-col p-4 rounded-xl border-2 border-primary bg-primary/10 text-left transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="text-slate-900 dark:text-slate-100 font-bold">09:00 AM</span>
+<span class="flex size-5 items-center justify-center rounded-full bg-primary text-background-dark">
+<span class="material-symbols-outlined text-xs font-bold">check</span>
+</span>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-primary text-background-dark">Selected</span>
+</button>
+<!-- Slot: 1 left -->
+<button class="flex flex-col p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-background-light dark:bg-slate-800/50 text-left hover:border-primary/50 transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="text-slate-900 dark:text-slate-100 font-bold">11:30 AM</span>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-orange-500/20 text-orange-500">1 Slot Left</span>
+</button>
+<!-- Slot: Fully Booked -->
+<div class="flex flex-col p-4 rounded-xl border border-slate-100 dark:border-slate-900 bg-slate-50 dark:bg-slate-900/40 text-left opacity-60">
+<div class="flex justify-between items-start mb-2">
+<span class="text-slate-400 dark:text-slate-500 font-bold">02:00 PM</span>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-200 dark:bg-slate-800 text-slate-500">Fully Booked</span>
+</div>
+<!-- Slot: Available -->
+<button class="flex flex-col p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-background-light dark:bg-slate-800/50 text-left hover:border-primary/50 transition-all">
+<div class="flex justify-between items-start mb-2">
+<span class="text-slate-900 dark:text-slate-100 font-bold">04:30 PM</span>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-green-500/20 text-green-500">Available</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom CTA -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-md mx-auto flex gap-4 items-center">
+<div class="flex flex-col flex-1">
+<span class="text-xs text-slate-500 dark:text-slate-400">Total Price</span>
+<span class="text-lg font-bold text-slate-900 dark:text-slate-100">$249.00</span>
+</div>
+<button class="flex-1 bg-primary text-background-dark font-bold py-4 rounded-xl shadow-lg shadow-primary/20 active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span>Continue</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>
