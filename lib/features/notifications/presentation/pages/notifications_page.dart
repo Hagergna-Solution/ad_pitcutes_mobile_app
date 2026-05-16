@@ -13,10 +13,7 @@ class NotificationsPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Notifications'),
         actions: [
-          TextButton(
-            onPressed: () {},
-            child: const Text('Mark all read'),
-          ),
+          TextButton(onPressed: () {}, child: const Text('Mark all read')),
         ],
       ),
       body: ListView(
@@ -25,21 +22,26 @@ class NotificationsPage extends StatelessWidget {
           _SectionLabel(label: 'TODAY'),
           _NotificationItem(
             icon: Icons.photo_library_outlined,
+            iconBgColor: const Color(0xFF087F5B),
             title: 'Gallery ready',
-            body: "Your photo gallery for the 'Summer Collection' shoot is now available.",
+            body:
+                "Your photo gallery for the 'Summer Collection' shoot is now available.",
             time: '2h ago',
             isUnread: true,
           ),
           _NotificationItem(
             icon: Icons.payment_outlined,
+            iconBgColor: const Color(0xFFE67700),
             title: 'Payment reminder',
-            body: 'You have a balance due of ETB 2,500 for Invoice #ADR-2026-0341.',
+            body:
+                'You have a balance due of ETB 2,500 for Invoice #ADR-2026-0341.',
             time: '5h ago',
             isUnread: true,
           ),
           _SectionLabel(label: 'EARLIER'),
           _NotificationItem(
             icon: Icons.description_outlined,
+            iconBgColor: const Color(0xFF1864AB),
             title: 'Document signed',
             body: 'Your production agreement for Campaign A has been signed.',
             time: 'Yesterday',
@@ -47,8 +49,10 @@ class NotificationsPage extends StatelessWidget {
           ),
           _NotificationItem(
             icon: Icons.check_circle_outline,
+            iconBgColor: const Color(0xFF2B8A3E),
             title: 'Shoot confirmed',
-            body: 'Your Wedding Premiere session has been confirmed for Oct 24.',
+            body:
+                'Your Wedding Premiere session has been confirmed for Oct 24.',
             time: '2 days ago',
             isUnread: false,
           ),
@@ -79,8 +83,8 @@ class _SectionLabel extends StatelessWidget {
         style: GoogleFonts.inter(
           fontSize: 10,
           fontWeight: FontWeight.w700,
-          letterSpacing: 1.5,
-          color: AppColors.onSurfaceVariant,
+          letterSpacing: 1.8,
+          color: AppColors.primary,
         ),
       ),
     );
@@ -89,6 +93,7 @@ class _SectionLabel extends StatelessWidget {
 
 class _NotificationItem extends StatelessWidget {
   final IconData icon;
+  final Color? iconBgColor;
   final String title;
   final String body;
   final String time;
@@ -96,6 +101,7 @@ class _NotificationItem extends StatelessWidget {
 
   const _NotificationItem({
     required this.icon,
+    this.iconBgColor,
     required this.title,
     required this.body,
     required this.time,
@@ -113,8 +119,11 @@ class _NotificationItem extends StatelessWidget {
             : Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         border: Border.all(
-          color: isUnread ? AppColors.outlineVariant : AppColors.outlineVariant,
+          color: isUnread
+              ? AppColors.primary.withValues(alpha: 0.25)
+              : AppColors.outlineVariant,
         ),
+        boxShadow: isUnread ? AppColors.cardGlowShadow : null,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,10 +132,14 @@ class _NotificationItem extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: AppColors.primaryContainer20,
+              color: iconBgColor ?? AppColors.primaryContainer20,
               shape: BoxShape.circle,
             ),
-            child: Icon(icon, color: AppColors.primary, size: 20),
+            child: Icon(
+              icon,
+              color: iconBgColor != null ? Colors.white : AppColors.primary,
+              size: 20,
+            ),
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
@@ -136,20 +149,29 @@ class _NotificationItem extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(title,
-                        style: GoogleFonts.inter(
-                            fontSize: 13, fontWeight: FontWeight.w700)),
-                    Text(time,
-                        style: GoogleFonts.inter(
-                            fontSize: 11,
-                            color: AppColors.onSurfaceVariant)),
+                    Text(
+                      title,
+                      style: GoogleFonts.inter(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      time,
+                      style: GoogleFonts.inter(
+                        fontSize: 11,
+                        color: AppColors.onSurfaceVariant,
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 2),
                 Text(
                   body,
                   style: GoogleFonts.inter(
-                      fontSize: 12, color: AppColors.onSurfaceVariant),
+                    fontSize: 12,
+                    color: AppColors.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),

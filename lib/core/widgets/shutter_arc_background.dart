@@ -9,6 +9,18 @@ class ShutterArcBackground extends StatelessWidget {
     return IgnorePointer(
       child: Stack(
         children: [
+          // Atmospheric radial glow behind the arcs
+          Positioned.fill(
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: RadialGradient(
+                  center: Alignment(0.7, 0.8),
+                  radius: 1.1,
+                  colors: [Color(0x0FE8151B), Colors.transparent],
+                ),
+              ),
+            ),
+          ),
           _arc(700),
           _arc(500),
           _arc(300),

@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/routes/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_provider.dart';
+import 'features/onboarding/providers/onboarding_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  final hasSeenOnboarding = prefs.getBool('onboarding_complete') ?? false;
   final container = ProviderContainer();
   await container.read(themeModeProvider.notifier).init();
+  container.read(onboardingProvider.notifier).initFromPrefs(hasSeenOnboarding);
   runApp(
     UncontrolledProviderScope(
       container: container,

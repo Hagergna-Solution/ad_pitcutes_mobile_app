@@ -36,10 +36,29 @@ dependencies:
   # Theme persistence
   shared_preferences: ^2.3.2
 
+  # URL launching (WhatsApp, mailto)
+  url_launcher: ^6.3.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/ad_pictures_logo.jpg"
+  min_sdk_android: 21
+  # Adaptive icon (Android 8+): black bg matches the logo's own background
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/images/ad_pictures_logo.jpg"
+  # Web
+  web:
+    generate: true
+    image_path: "assets/images/ad_pictures_logo.jpg"
+    background_color: "#000000"
+    theme_color: "#E8151B"
 
 flutter:
   uses-material-design: true

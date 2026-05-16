@@ -3,10 +3,15 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
-import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/routes/main_shell.dart';
 import '../../../../core/routes/route_names.dart';
-import '../../../../core/widgets/ad_cached_image.dart';
-import '../../../../core/widgets/section_header.dart';
+import '../../../../core/widgets/ad_card.dart';
+import '../../../../core/widgets/ad_count_up.dart';
+import '../../../../core/widgets/ad_eyebrow.dart';
+import '../../../../core/widgets/ad_icon_tile.dart';
+import '../../../../core/widgets/ad_logo.dart';
+import '../../../../core/widgets/ad_progress_ring.dart';
+import '../../../../core/widgets/ad_status_pill.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -14,83 +19,47 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
-          // App bar
-          SliverAppBar(
-            floating: true,
-            backgroundColor: Theme.of(context).colorScheme.surface,
-            surfaceTintColor: Colors.transparent,
-            leading: IconButton(
-              icon: const Icon(Icons.menu),
-              onPressed: () {},
-            ),
-            title: Text(
-              'ADPICTURES',
-              style: GoogleFonts.inter(
-                fontSize: 14,
-                fontWeight: FontWeight.w800,
-                color: AppColors.primary,
-                letterSpacing: 3.0,
-              ),
-            ),
-            centerTitle: true,
-            actions: [
-              IconButton(
-                icon: Badge(
-                  smallSize: 8,
-                  backgroundColor: AppColors.primary,
-                  child: const Icon(Icons.notifications_outlined),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: Stack(
+        children: [
+          // Top red glow
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: const Alignment(0, -1.2),
+                  radius: 0.95,
+                  colors: [
+                    Theme.of(
+                      context,
+                    ).colorScheme.primary.withValues(alpha: 0.12),
+                    Colors.transparent,
+                  ],
                 ),
-                onPressed: () => context.push(RouteNames.notifications),
               ),
-            ],
+            ),
           ),
-
-          SliverToBoxAdapter(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Hero banner
-                _HeroBanner(),
-                const SizedBox(height: AppSpacing.lg),
-
-                // Quick actions
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                  child: _QuickActionRow(),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-
-                // Editorial feed
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                  child: SectionHeader(
-                    title: 'The Editorial Feed',
-                    actionLabel: 'See all',
-                    onAction: () {},
+          SafeArea(
+            bottom: false,
+            child: CustomScrollView(
+              slivers: [
+                const SliverToBoxAdapter(child: _CompactHeader()),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  sliver: SliverList(
+                    delegate: SliverChildListDelegate.fixed([
+                      _ActiveOrderCard(),
+                      const SizedBox(height: 16),
+                      _PhaseTimelineCard(),
+                      const SizedBox(height: 20),
+                      _EventsSection(),
+                      const SizedBox(height: 20),
+                      _QuickActionsRow(),
+                      const SizedBox(height: 24),
+                      const BottomNavSpacer(),
+                    ]),
                   ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                _EditorialFeed(),
-                const SizedBox(height: AppSpacing.lg),
-
-                // Portfolio grid
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                  child: SectionHeader(
-                    title: 'Our Portfolio',
-                    actionLabel: 'See all',
-                    onAction: () {},
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                _PortfolioGrid(),
-                const SizedBox(height: AppSpacing.lg),
-
-                // Quality section
-                _QualitySection(),
-                const SizedBox(height: AppSpacing.bottomNavPadding),
               ],
             ),
           ),
@@ -100,257 +69,568 @@ class HomePage extends StatelessWidget {
   }
 }
 
-class _HeroBanner extends StatelessWidget {
+// ─── Header ───────────────────────────────────────────────────────────────────
+
+class _CompactHeader extends StatelessWidget {
+  const _CompactHeader();
+
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        AspectRatio(
-          aspectRatio: 16 / 9,
-          child: AdCachedImage(
-            url: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800',
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 6, 18, 8),
+      child: Row(
+        children: [
+          const AdLogo(width: 84, showTagline: false),
+          const Spacer(),
+          IconButton(
+            onPressed: () => context.push('/chat/ORD-2024-0051'),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+            icon: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Icon(
+                  Icons.chat_bubble_outline,
+                  color: Theme.of(context).colorScheme.primary,
+                  size: 22,
+                ),
+                Positioned(
+                  top: -2,
+                  right: -2,
+                  child: Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primary,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Theme.of(context).scaffoldBackgroundColor,
+                        width: 2,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-        Positioned.fill(
-          child: Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.transparent,
-                  AppColors.backgroundDark.withValues(alpha: 0.85),
+          IconButton(
+            onPressed: () => context.push(RouteNames.notifications),
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+            icon: Icon(
+              Icons.notifications_none,
+              color: Theme.of(context).colorScheme.onSurface,
+              size: 22,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─── Active order hero ────────────────────────────────────────────────────────
+
+class _ActiveOrderCard extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return AdCard(
+      accent: true,
+      padding: const EdgeInsets.all(20),
+      child: Row(
+        children: [
+          AdProgressRing(
+            value: 62,
+            size: 108,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AdCountUp(
+                  to: 62,
+                  suffix: '%',
+                  style: GoogleFonts.oswald(
+                    fontSize: 30,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.onSurface,
+                    height: 1,
+                  ),
+                ),
+                Text(
+                  'COMPLETE',
+                  style: GoogleFonts.inter(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    letterSpacing: 1.6,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 18),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const AdEyebrow('Active order'),
+                const SizedBox(height: 6),
+                Text(
+                  'ORD-2024-0051',
+                  style: GoogleFonts.oswald(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.onSurface,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const AdStatusPill(status: AdStatus.editing),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.calendar_today_outlined,
+                      size: 13,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      'Delivers 10 Mar 2025',
+                      style: GoogleFonts.inter(
+                        fontSize: 11,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─── Phase timeline (5-phase compressed) ──────────────────────────────────────
+
+class _PhaseTimelineCard extends StatelessWidget {
+  static const _phases = <(_PhaseState, String)>[
+    (_PhaseState.done, 'Book'),
+    (_PhaseState.done, 'Shoot'),
+    (_PhaseState.active, 'Edit'),
+    (_PhaseState.next, 'Review'),
+    (_PhaseState.next, 'Deliver'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return AdCard(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              const AdEyebrow('Timeline'),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(
+                    '06',
+                    style: GoogleFonts.inter(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  Text(
+                    ' of 10',
+                    style: GoogleFonts.inter(
+                      fontSize: 11,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(999),
+            child: SizedBox(
+              height: 8,
+              child: Stack(
+                children: [
+                  Container(
+                    color: Theme.of(context).colorScheme.outlineVariant,
+                  ),
+                  FractionallySizedBox(
+                    widthFactor: 0.6,
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            AppColors.flameStart,
+                            AppColors.flameMid,
+                            AppColors.flameWarm,
+                            AppColors.flameEnd,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
           ),
-        ),
-        Positioned(
-          bottom: AppSpacing.lg,
-          left: AppSpacing.md,
-          right: AppSpacing.md,
-          child: Text(
-            'Elevating the Art of\nVisual Storytelling',
-            style: GoogleFonts.inter(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: Colors.white,
-              height: 1.2,
-            ),
+          const SizedBox(height: 14),
+          Row(
+            children: _phases.map((p) {
+              final state = p.$1;
+              final label = p.$2;
+              final dotColor = state == _PhaseState.next
+                  ? Theme.of(context).colorScheme.outlineVariant
+                  : Theme.of(context).colorScheme.primary;
+              return Expanded(
+                child: Column(
+                  children: [
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: dotColor,
+                        shape: BoxShape.circle,
+                        boxShadow: state == _PhaseState.active
+                            ? [
+                                BoxShadow(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.primary.withValues(alpha: 0.25),
+                                  blurRadius: 0,
+                                  spreadRadius: 4,
+                                ),
+                              ]
+                            : null,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      label,
+                      style: GoogleFonts.inter(
+                        fontSize: 10,
+                        fontWeight: state == _PhaseState.active
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: state == _PhaseState.next
+                            ? Theme.of(context).colorScheme.onSurfaceVariant
+                                  .withValues(alpha: 0.5)
+                            : state == _PhaseState.active
+                            ? Theme.of(context).colorScheme.primary
+                            : Theme.of(context).colorScheme.onSurface,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }).toList(),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-class _QuickActionRow extends StatelessWidget {
+enum _PhaseState { done, active, next }
+
+// ─── Events ───────────────────────────────────────────────────────────────────
+
+class _EventsSection extends StatefulWidget {
+  @override
+  State<_EventsSection> createState() => _EventsSectionState();
+}
+
+class _EventsSectionState extends State<_EventsSection> {
+  String? _expanded;
+
+  static const _events = <_Event>[
+    _Event(
+      id: 'eng',
+      name: 'Engagement',
+      date: 'Oct 12',
+      icon: Icons.favorite_outline,
+      status: AdStatus.complete,
+      tint: Color(0xFF7A3F31),
+    ),
+    _Event(
+      id: 'wed',
+      name: 'Wedding Day',
+      date: 'Feb 15',
+      icon: Icons.celebration_outlined,
+      status: AdStatus.complete,
+      tint: Color(0xFFC9967A),
+    ),
+    _Event(
+      id: 'msk',
+      name: 'Mesk Photo',
+      date: 'Mar 03',
+      icon: Icons.school_outlined,
+      status: AdStatus.editing,
+      tint: Color(0xFF8A5530),
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _ActionCard(
-          icon: Icons.calendar_today_outlined,
-          label: 'Book a Shoot',
-          onTap: () => context.go(RouteNames.bookings),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            const AdEyebrow('Events'),
+            Text(
+              '${_events.length} booked',
+              style: GoogleFonts.inter(
+                fontSize: 11,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
         ),
-        const SizedBox(width: AppSpacing.sm),
-        _ActionCard(
-          icon: Icons.photo_library_outlined,
-          label: 'View Gallery',
-          onTap: () => context.go(RouteNames.gallery),
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        _ActionCard(
-          icon: Icons.chat_outlined,
-          label: 'Contact',
-          onTap: () {},
-        ),
+        const SizedBox(height: 10),
+        ..._events.map((e) {
+          final open = _expanded == e.id;
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: _EventRow(
+              event: e,
+              expanded: open,
+              onTap: () => setState(() => _expanded = open ? null : e.id),
+            ),
+          );
+        }),
       ],
     );
   }
 }
 
-class _ActionCard extends StatelessWidget {
+class _Event {
+  final String id;
+  final String name;
+  final String date;
   final IconData icon;
-  final String label;
+  final AdStatus status;
+  final Color tint;
+  const _Event({
+    required this.id,
+    required this.name,
+    required this.date,
+    required this.icon,
+    required this.status,
+    required this.tint,
+  });
+}
+
+class _EventRow extends StatelessWidget {
+  final _Event event;
+  final bool expanded;
   final VoidCallback onTap;
 
-  const _ActionCard({
-    required this.icon,
-    required this.label,
+  const _EventRow({
+    required this.event,
+    required this.expanded,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          decoration: BoxDecoration(
-            color: AppColors.primaryContainer5,
-            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-            border: Border.all(color: AppColors.outlineVariant),
-          ),
-          child: Column(
-            children: [
-              Icon(icon, color: AppColors.primary, size: 22),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                style: GoogleFonts.inter(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 240),
+      curve: Curves.easeOut,
+      decoration: BoxDecoration(
+        color:
+            (Theme.of(context).cardTheme.color ??
+            Theme.of(context).colorScheme.surfaceContainerHighest),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: expanded
+              ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.3)
+              : AppColors.cardBorderSoft,
         ),
       ),
-    );
-  }
-}
-
-class _EditorialFeed extends StatelessWidget {
-  static const _items = [
-    ('Behind the Lens', 'Wedding Photography', 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=400'),
-    ('Studio Stories', 'Commercial & Brand', 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400'),
-    ('Portrait Diaries', 'Signature Portrait', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400'),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 160,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-        itemCount: _items.length,
-        separatorBuilder: (context, index) => const SizedBox(width: AppSpacing.sm),
-        itemBuilder: (context, index) {
-          final item = _items[index];
-          return SizedBox(
-            width: 200,
-            child: Stack(
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-                  child: AdCachedImage(url: item.$3, height: 160),
-                ),
-                Positioned.fill(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.black.withValues(alpha: 0.7),
+                Row(
+                  children: [
+                    // Photo-mock thumbnail
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        gradient: RadialGradient(
+                          center: const Alignment(-0.1, -0.2),
+                          radius: 1.1,
+                          colors: [event.tint, Colors.black],
+                        ),
+                      ),
+                      child: Icon(
+                        event.icon,
+                        color: Colors.white.withValues(alpha: 0.8),
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            event.name,
+                            style: GoogleFonts.inter(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: Theme.of(context).colorScheme.onSurface,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            event.date,
+                            style: GoogleFonts.inter(
+                              fontSize: 11,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                  ),
+                    AdStatusPill(
+                      status: event.status,
+                      label: event.status == AdStatus.complete
+                          ? 'Done'
+                          : 'Editing',
+                    ),
+                    const SizedBox(width: 4),
+                    AnimatedRotation(
+                      turns: expanded ? 0.5 : 0,
+                      duration: const Duration(milliseconds: 240),
+                      child: Icon(
+                        Icons.keyboard_arrow_down,
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
+                        size: 18,
+                      ),
+                    ),
+                  ],
                 ),
-                Positioned(
-                  bottom: AppSpacing.sm,
-                  left: AppSpacing.sm,
-                  right: AppSpacing.sm,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        item.$2.toUpperCase(),
-                        style: GoogleFonts.inter(
-                          fontSize: 9,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
-                          letterSpacing: 1.2,
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 240),
+                  curve: Curves.easeOut,
+                  child: !expanded
+                      ? const SizedBox.shrink()
+                      : Padding(
+                          padding: const EdgeInsets.only(top: 14),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: _ghostButton(
+                                  context,
+                                  'View proofs',
+                                  icon: Icons.collections_outlined,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: _outlineButton(
+                                  context,
+                                  'Notes',
+                                  icon: Icons.chat_bubble_outline,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Text(
-                        item.$1,
-                        style: GoogleFonts.inter(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
                 ),
               ],
             ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _PortfolioGrid extends StatelessWidget {
-  static const _images = [
-    'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400',
-    'https://images.unsplash.com/photo-1452457750107-be624b2d4c05?w=400',
-    'https://images.unsplash.com/photo-1504703395950-b89145a5425b?w=400',
-    'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=400',
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      child: GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: AppSpacing.sm,
-          mainAxisSpacing: AppSpacing.sm,
-          childAspectRatio: 4 / 5,
-        ),
-        itemCount: _images.length,
-        itemBuilder: (context, index) {
-          return ClipRRect(
-            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-            child: AdCachedImage(url: _images[index]),
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _QualitySection extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      padding: const EdgeInsets.all(AppSpacing.lg),
-      decoration: BoxDecoration(
-        color: AppColors.primaryContainer5,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-        border: Border.all(color: AppColors.outlineVariant),
-      ),
-      child: Column(
-        children: [
-          Text(
-            'The Distinction of Quality',
-            style: Theme.of(context).textTheme.headlineSmall,
-            textAlign: TextAlign.center,
           ),
-          const SizedBox(height: AppSpacing.lg),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _QualityItem(icon: Icons.star_outline, label: 'Premium\nQuality'),
-              _QualityItem(icon: Icons.timer_outlined, label: 'Fast\nDelivery'),
-              _QualityItem(icon: Icons.verified_outlined, label: 'Certified\nPros'),
-            ],
+        ),
+      ),
+    );
+  }
+
+  Widget _ghostButton(
+    BuildContext context,
+    String label, {
+    required IconData icon,
+  }) {
+    return Container(
+      height: 38,
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.3),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 14, color: Theme.of(context).colorScheme.primary),
+          SizedBox(width: 6),
+          Text(
+            label.toUpperCase(),
+            style: GoogleFonts.inter(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.65,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _outlineButton(
+    BuildContext context,
+    String label, {
+    required IconData icon,
+  }) {
+    return Container(
+      height: 38,
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 14, color: Theme.of(context).colorScheme.onSurface),
+          SizedBox(width: 6),
+          Text(
+            label.toUpperCase(),
+            style: GoogleFonts.inter(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.65,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
         ],
       ),
@@ -358,37 +638,93 @@ class _QualitySection extends StatelessWidget {
   }
 }
 
-class _QualityItem extends StatelessWidget {
-  final IconData icon;
-  final String label;
+// ─── Quick actions ────────────────────────────────────────────────────────────
 
-  const _QualityItem({required this.icon, required this.label});
+class _QuickActionsRow extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: _QuickTile(
+              icon: Icons.collections_outlined,
+              color: AppColors.tileBlue,
+              label: 'Gallery',
+              sub: '48 proofs',
+              onTap: () => context.go(RouteNames.gallery),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: _QuickTile(
+              icon: Icons.credit_card_outlined,
+              color: AppColors.tileGreen,
+              label: 'Balance',
+              sub: '24,250 ETB',
+              onTap: () {},
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: _QuickTile(
+              icon: Icons.add,
+              color: AppColors.tileOrange,
+              label: 'Add-ons',
+              sub: '3 saved',
+              onTap: () => context.push(RouteNames.addOn),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuickTile extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final String label;
+  final String sub;
+  final VoidCallback onTap;
+
+  const _QuickTile({
+    required this.icon,
+    required this.color,
+    required this.label,
+    required this.sub,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            color: AppColors.primaryContainer20,
-            shape: BoxShape.circle,
+    return AdCard(
+      onTap: onTap,
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AdIconTile(icon: icon, color: color, size: 32, radius: 8),
+          const SizedBox(height: 10),
+          Text(
+            label,
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
           ),
-          child: Icon(icon, color: AppColors.primary, size: 22),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          style: GoogleFonts.inter(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: Theme.of(context).colorScheme.onSurface,
-            height: 1.4,
+          const SizedBox(height: 2),
+          Text(
+            sub,
+            style: GoogleFonts.inter(
+              fontSize: 10,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

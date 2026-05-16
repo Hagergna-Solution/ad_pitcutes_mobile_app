@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AD Pictures - Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#99907b",
+                      "on-background": "#eae2d4",
+                      "on-secondary-fixed-variant": "#544519",
+                      "on-primary-fixed-variant": "#574500",
+                      "background": "#201d12",
+                      "on-secondary": "#3c2f04",
+                      "outline-variant": "rgba(212, 175, 53, 0.2)",
+                      "tertiary-fixed": "#dae2ff",
+                      "secondary-fixed": "#f7e1a6",
+                      "surface-container-highest": "#3e3a2e",
+                      "surface": "#201d12",
+                      "on-secondary-fixed": "#241a00",
+                      "on-error": "#690005",
+                      "surface-container": "#28251a",
+                      "surface-dim": "#1a180f",
+                      "surface-container-lowest": "#15130b",
+                      "error-container": "#93000a",
+                      "tertiary": "#becdff",
+                      "primary-container": "rgba(212, 175, 53, 0.05)",
+                      "tertiary-container": "#95b1ff",
+                      "surface-bright": "#322f23",
+                      "surface-container-high": "#333024",
+                      "on-primary": "#201d12",
+                      "on-surface-variant": "#d0c6af",
+                      "surface-container-low": "#201d12",
+                      "on-tertiary": "#012b72",
+                      "primary-fixed-dim": "#e9c347",
+                      "primary-fixed": "#ffe088",
+                      "on-tertiary-container": "#224288",
+                      "inverse-on-surface": "#343027",
+                      "secondary": "#dac58c",
+                      "secondary-fixed-dim": "#dac58c",
+                      "primary": "#d4af35",
+                      "inverse-surface": "#eae2d4",
+                      "surface-variant": "#333024",
+                      "on-secondary-container": "#cbb77f",
+                      "secondary-container": "#56481b",
+                      "on-tertiary-fixed": "#001848",
+                      "error": "#ffb4ab",
+                      "surface-tint": "#d4af35",
+                      "tertiary-fixed-dim": "#b2c5ff",
+                      "on-error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#24438a",
+                      "on-primary-container": "#d4af35",
+                      "on-surface": "#eae2d4",
+                      "on-primary-fixed": "#241a00",
+                      "inverse-primary": "#735c00"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {},
+              "fontFamily": {
+                      "headline": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "body": [
+                              "Inter"
+                      ],
+                      "label": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {}
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 53, 0.05) 0%, transparent 70%);
+            background-color: #201d12;
+            background-attachment: fixed;
+        }
+        .masonry-grid {
+            column-count: 2;
+            column-gap: 1rem;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+        
+        /* Hide scrollbar for horizontal scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen relative font-body antialiased selection:bg-primary/30 selection:text-primary">
+<!-- TopAppBar from JSON -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#201d12]/80 backdrop-blur-md shadow-[0_4px_20px_rgba(212,175,53,0.1)] border-b border-[#d4af35]/20">
+<button class="text-white/70 hover:text-[#d4af35] transition-colors active:scale-95 flex items-center justify-center p-2 rounded-full hover:bg-surface-variant/50">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="font-bold tracking-tight text-[1.5rem] Inter text-[#d4af35]">PORTFOLIO</h1>
+</div>
+<button class="text-[#d4af35] font-bold tracking-widest text-sm uppercase hover:text-[#d4af35]/80 transition-colors active:scale-95 bg-primary/10 px-4 py-2 rounded-full border border-primary/20">
+            Book
+        </button>
+</header>
+<!-- Filter Tab Bar -->
+<div class="fixed top-16 w-full z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant py-3 px-4 shadow-sm overflow-x-auto no-scrollbar">
+<div class="flex space-x-3 w-max">
+<button class="px-5 py-2 rounded-full text-sm font-medium tracking-wide bg-primary text-on-primary shadow-lg shadow-primary/20 transition-all">All</button>
+<button class="px-5 py-2 rounded-full text-sm font-medium tracking-wide bg-surface-container text-on-surface border border-outline-variant hover:bg-primary/10 transition-colors">Wedding</button>
+<button class="px-5 py-2 rounded-full text-sm font-medium tracking-wide bg-surface-container text-on-surface border border-outline-variant hover:bg-primary/10 transition-colors">Pre-wedding</button>
+<button class="px-5 py-2 rounded-full text-sm font-medium tracking-wide bg-surface-container text-on-surface border border-outline-variant hover:bg-primary/10 transition-colors">Mesk</button>
+<button class="px-5 py-2 rounded-full text-sm font-medium tracking-wide bg-surface-container text-on-surface border border-outline-variant hover:bg-primary/10 transition-colors">Portrait</button>
+<button class="px-5 py-2 rounded-full text-sm font-medium tracking-wide bg-surface-container text-on-surface border border-outline-variant hover:bg-primary/10 transition-colors">Corporate</button>
+<button class="px-5 py-2 rounded-full text-sm font-medium tracking-wide bg-surface-container text-on-surface border border-outline-variant hover:bg-primary/10 transition-colors">Graduation</button>
+</div>
+</div>
+<!-- Main Content Canvas -->
+<main class="pt-[128px] pb-32 px-4 md:px-8 max-w-7xl mx-auto">
+<!-- Header Row -->
+<div class="flex justify-between items-end mb-8 mt-4">
+<h2 class="text-2xl md:text-3xl font-headline font-bold text-on-background tracking-tight">All work</h2>
+<span class="text-primary font-medium tracking-wider text-sm uppercase">8 photos</span>
+</div>
+<!-- Masonry Grid -->
+<div class="masonry-grid">
+<!-- Photo 1 -->
+<div class="masonry-item rounded-lg overflow-hidden relative group cursor-pointer border border-outline-variant shadow-lg hover:shadow-xl hover:shadow-primary/10 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+<img alt="Elegant bride and groom walking away in a lush forest with warm sunlight filtering through trees" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Elegant bride and groom walking away in a lush forest with warm sunlight filtering through trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmrnNhXtN5wcSeyMVPZebaoBOQ4THnZa-Z7jRBv05lZJa1j5DBtyYim3E9asGXwqXYXMH5vK8b5NOCgP7FjNsvZqri51LJ1e_UB09XQ9y9ydaEHTjsTq93Yn1KxzlHwAwAJ3Yb158d02qUFWf8GXstyX0Qje-h_tcirgxGt7O1Myuu-EBq5bYkqFf55xqjQs0yCt5AmNo6X1KqdE4olyKviBt6o_d6BR6uopNqjhzSZmlJIABw8pLDkq6ylKDFWhJLfUJqnmPDiRWE"/>
+<div class="absolute bottom-4 left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300">
+<span class="text-xs uppercase tracking-widest text-primary font-semibold bg-surface/50 backdrop-blur-sm px-2 py-1 rounded">Wedding</span>
+</div>
+</div>
+<!-- Photo 2 -->
+<div class="masonry-item rounded-lg overflow-hidden relative group cursor-pointer border border-outline-variant shadow-lg hover:shadow-xl hover:shadow-primary/10 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+<img alt="Dramatic black and white portrait of a thoughtful young woman with soft natural side lighting" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Dramatic black and white portrait of a thoughtful young woman with soft natural side lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjbcmIz2C_-JK2d1ilDq_LNZo4GDPiVW4Cb5TZIYdKigDwmNXuJOWmWMgcPz-LRpoj5uvC1EcVek9qzmamAY4L7_C60RhaSBfNB6piEWgMq1ZMsu6eQ6ARZC22qasTXqJeXP8OIDEyPNtuq44ogW_gdaUN9-ocxzLl_EZuZ-i8rbCTpAwHv1Ud4wDsJe76ti5NqnlH5J4uOTZ88S0N5I-WVIeWBnQy1yXlQypNwwL3_bkqrCzpMI6BXV7l2IxyVE8EYDMCiH2khV12"/>
+<div class="absolute bottom-4 left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300">
+<span class="text-xs uppercase tracking-widest text-primary font-semibold bg-surface/50 backdrop-blur-sm px-2 py-1 rounded">Portrait</span>
+</div>
+</div>
+<!-- Photo 3 -->
+<div class="masonry-item rounded-lg overflow-hidden relative group cursor-pointer border border-outline-variant shadow-lg hover:shadow-xl hover:shadow-primary/10 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+<img alt="Professional corporate team meeting in a modern glass office with warm ambient lighting" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Professional corporate team meeting in a modern glass office with warm ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe0NzsDJe8o52lpGlysfhM22ktAeDkRzH2M_RwSaXuBvXUz-PYQ7A4EfAbsvCTAI2TXQfGqlRe69YwoxozPQx6iOKJz10DYQZH5yQ_IkMlfbse9uB7Yneymmm-eKOa63kU-NoXCgpx_jWUR8TnhKWW10k8qUMfxVyCeAadlRXnm1aSMbtJ5tN_Q3Y43uI8IXaSA09p1abOK7Sbtd6D7mreUkEsJiId2ResEryBLBv14Ep0F-nZRYUXxOTeydGF4Rz1X6tbBv_L02bX"/>
+<div class="absolute bottom-4 left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300">
+<span class="text-xs uppercase tracking-widest text-primary font-semibold bg-surface/50 backdrop-blur-sm px-2 py-1 rounded">Corporate</span>
+</div>
+</div>
+<!-- Photo 4 -->
+<div class="masonry-item rounded-lg overflow-hidden relative group cursor-pointer border border-outline-variant shadow-lg hover:shadow-xl hover:shadow-primary/10 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+<img alt="Romantic pre-wedding shot of couple laughing on a sandy beach at sunset golden hour" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Romantic pre-wedding shot of couple laughing on a sandy beach at sunset golden hour" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANaSNI5MXcXp8PJWKcRna3aKSh5PtWCv0QUQIydpY10VtHDlk4nC2WfmFRvhf0eLzXkHQU-sTdv5EyIPLR8qscWQ_2dKXwwYenATjZLdzB_yNXXFk8m1vRG4S1AXQvQYnl5G_se6YVxTZfuPPfHQqDW75nvaIYWossrfkZ_W5kecI3rCe_i37TQs25aiIIT8teVv9WXyDSh39D80QMJNa8sNsm7OjiP3vXQViT7To0MzRHfVOQwRBMmMnIAx8B-ccy2aSJUbv4Bczh"/>
+<div class="absolute bottom-4 left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300">
+<span class="text-xs uppercase tracking-widest text-primary font-semibold bg-surface/50 backdrop-blur-sm px-2 py-1 rounded">Pre-wedding</span>
+</div>
+</div>
+<!-- Photo 5 -->
+<div class="masonry-item rounded-lg overflow-hidden relative group cursor-pointer border border-outline-variant shadow-lg hover:shadow-xl hover:shadow-primary/10 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+<img alt="Joyful graduation day portrait with student throwing cap in the air against clear blue sky" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Joyful graduation day portrait with student throwing cap in the air against clear blue sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzutOtutMqWxo9D1w_ZEK2S-0u8FrE-m8r7M94rBiXSCJJbo0Diq5ruelASfp0qy_KmwN8gKoZZfTUKSZA0xCOsqEFm7yMToEDz8eD7xIRP1Z50SwVQIHC4qTRkAuGj-CmHgDPn9s8oIhGbENnJgJhnl37gfYtx6JMrJ-Rl1SjSY0nCIYhEa7bwn6YXofw3hLDENnmzJpHdkFeD6aRl1yuCQevAR7wfg40hBoehizXI5J8Y4pC7NpY4RHadee6J3LaVRbjLJ3YsW44"/>
+<div class="absolute bottom-4 left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300">
+<span class="text-xs uppercase tracking-widest text-primary font-semibold bg-surface/50 backdrop-blur-sm px-2 py-1 rounded">Graduation</span>
+</div>
+</div>
+<!-- Photo 6 -->
+<div class="masonry-item rounded-lg overflow-hidden relative group cursor-pointer border border-outline-variant shadow-lg hover:shadow-xl hover:shadow-primary/10 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+<img alt="Close up detail shot of intricate wedding dress lace and floral bouquet with soft focus background" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Close up detail shot of intricate wedding dress lace and floral bouquet with soft focus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyhMjZmJjbRh2HLsFbXfv3GAQtkQO8WRbta7ez7YsLYBnfwNlgr-6DyduH9c2iTYEvISiRzDm9DuwICkvwQ7-g7XGjuVvOW455X71qxj3OkQywatslJKa5gzv6p6p_snN3FuA09Ypt9lGKU9gAL4rItx14xK_-pUUFGLJ-XlcHTwyE8zxN-jSZxPUja6_rBgX8DWjzZWb_Tdr1VI4reO9FPEVKVglzqjJCze3ZJHK8WoB3mvCVVanhKVt96ww9wiKQ439PrG6HWxML"/>
+<div class="absolute bottom-4 left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300">
+<span class="text-xs uppercase tracking-widest text-primary font-semibold bg-surface/50 backdrop-blur-sm px-2 py-1 rounded">Wedding</span>
+</div>
+</div>
+<!-- Photo 7 -->
+<div class="masonry-item rounded-lg overflow-hidden relative group cursor-pointer border border-outline-variant shadow-lg hover:shadow-xl hover:shadow-primary/10 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+<img alt="Cinematic moody portrait of a man in shadows with strong rim lighting in urban setting" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Cinematic moody portrait of a man in shadows with strong rim lighting in urban setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDWiqEz0Aq07hzzmtmaLxbULvjS5Uxn_mDgD1Ij93-uX0X46EQu8yZk-DVCwnKUb6pQlO9Q820BfeGnPbFPywy3WnWdsX6vMNW59jUpWV4S4ZFWofcSVD1hpQG8ovotXwGxESQ38NL7Wmxjqw3GEXPZMZBJrB3-oxDTpZFi1xw6Hif3KCIat6nWKKp5Qo3MKB1SjpdmwhZkTw7wD6ARSkzZHTwOoSNO4lKjdNcGjpEg9j4-PEwWdQPOp3Icv1SQuNXe78gqokCKwYK"/>
+<div class="absolute bottom-4 left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300">
+<span class="text-xs uppercase tracking-widest text-primary font-semibold bg-surface/50 backdrop-blur-sm px-2 py-1 rounded">Portrait</span>
+</div>
+</div>
+<!-- Photo 8 -->
+<div class="masonry-item rounded-lg overflow-hidden relative group cursor-pointer border border-outline-variant shadow-lg hover:shadow-xl hover:shadow-primary/10 transition-all duration-300">
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10"></div>
+<img alt="Modern corporate headshot of business woman against clean dark grey studio background" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out" data-alt="Modern corporate headshot of business woman against clean dark grey studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG2-GCqOvcj0kBlho-Uh1kr_XmxSU37CuttX3-Hrj3_Olou3pwAowcaO0eZWZHLcdwgiBAn1h9wO3kgKTNA6yt7Uuq2SMonDqxQQ2sRmaRIP0goluAe6S5G35qCXrEgu9Ru6pnF4NVWpa6MzHGhTxqsiPukshH8QbpxmWkgrKoa_ZY_5mNWrzxuGnP9L8UiAUYWkPuCnYnwdHNdgkaHyRpPIhQ3IikyOAZWyFeL7DpYCRdTIWzzQcKjRvkZWaPWUzB3qNiPybt9ywb"/>
+<div class="absolute bottom-4 left-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0 duration-300">
+<span class="text-xs uppercase tracking-widest text-primary font-semibold bg-surface/50 backdrop-blur-sm px-2 py-1 rounded">Corporate</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-24 right-6 z-40 hidden">
+<button class="bg-primary text-on-primary flex items-center justify-center space-x-2 px-6 py-4 rounded-full shadow-2xl shadow-primary/30 hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined font-bold" data-icon="calendar_month">calendar_month</span>
+<span class="font-bold tracking-wide uppercase text-sm">Book Now</span>
+</button>
+</div>
+<!-- BottomNavBar from JSON (Suppressed as requested for this specific screen focus, but included as per JSON if required for global shell. Context: Interactive gallery is a primary destination, so nav is active) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe bg-[#201d12]/95 backdrop-blur-lg rounded-t-xl border-t border-[#d4af35]/10 shadow-[0_-4px_30px_rgba(0,0,0,0.5)] md:hidden">
+<button class="flex flex-col items-center justify-center text-white/40 pt-2 hover:bg-[#d4af35]/5 tap-highlight-transparent flex-1 h-full transition-colors">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="home">home</span>
+<span class="font-medium tracking-[0.15em] text-[10px] Inter uppercase">HOME</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#d4af35] border-t-2 border-[#d4af35] pt-2 hover:bg-[#d4af35]/5 tap-highlight-transparent flex-1 h-full transition-colors relative -top-[1px]">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="photo_library" style="font-variation-settings: 'FILL' 1;">photo_library</span>
+<span class="font-medium tracking-[0.15em] text-[10px] Inter uppercase">GALLERY</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/40 pt-2 hover:bg-[#d4af35]/5 tap-highlight-transparent flex-1 h-full transition-colors">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="camera">camera</span>
+<span class="font-medium tracking-[0.15em] text-[10px] Inter uppercase">STUDIO</span>
+</button>
+<button class="flex flex-col items-center justify-center text-white/40 pt-2 hover:bg-[#d4af35]/5 tap-highlight-transparent flex-1 h-full transition-colors">
+<span class="material-symbols-outlined mb-1 text-2xl" data-icon="chat">chat</span>
+<span class="font-medium tracking-[0.15em] text-[10px] Inter uppercase">MESSAGE</span>
+</button>
+</nav>
+<!-- Global Overlay: WhatsApp Redirection Bottom Sheet (Hidden by default, shown for structure) -->
+<div class="fixed inset-0 z-[100] bg-background/80 backdrop-blur-sm hidden items-end justify-center">
+<div class="w-full max-w-md bg-surface border-t border-outline-variant rounded-t-3xl p-6 transform transition-transform translate-y-0">
+<div class="w-12 h-1 bg-outline-variant rounded-full mx-auto mb-8"></div>
+<div class="flex flex-col items-center text-center space-y-4 mb-8">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center border border-primary/20 shadow-xl shadow-primary/5">
+<!-- Placeholder for WhatsApp Logo Icon -->
+<svg class="w-8 h-8 text-primary" fill="currentColor" viewbox="0 0 24 24">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-xl font-bold font-headline tracking-tight text-on-surface">@AD_Pictures</h3>
+<p class="text-sm text-on-surface-variant mt-1">Connect instantly with our studio</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-bold uppercase tracking-widest text-sm py-4 rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-fixed transition-colors active:scale-95">
+                Open WhatsApp
+            </button>
+<button class="w-full text-on-surface-variant font-medium text-sm py-4 mt-2 hover:text-on-surface transition-colors">
+                Cancel
+            </button>
+</div>
+</div>
+</body></html>

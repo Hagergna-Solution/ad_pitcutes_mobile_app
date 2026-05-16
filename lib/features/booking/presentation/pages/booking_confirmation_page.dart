@@ -59,9 +59,16 @@ class _BookingConfirmationPageState extends State<BookingConfirmationPage>
                 child: Container(
                   width: 100,
                   height: 100,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.primaryContainer20,
                     shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primary.withValues(alpha: 0.30),
+                        blurRadius: 32,
+                        spreadRadius: 4,
+                      ),
+                    ],
                   ),
                   child: const Icon(
                     Icons.check_circle_outline,
@@ -79,10 +86,9 @@ class _BookingConfirmationPageState extends State<BookingConfirmationPage>
               const SizedBox(height: 8),
               Text(
                 'Your photography session is confirmed.',
-                style: Theme.of(context)
-                    .textTheme
-                    .bodyMedium
-                    ?.copyWith(color: AppColors.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -90,9 +96,10 @@ class _BookingConfirmationPageState extends State<BookingConfirmationPage>
               // Booking details card
               Container(
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceContainerDark,
+                  color: Theme.of(context).colorScheme.surfaceContainerLowest,
                   borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                   border: Border.all(color: AppColors.outlineVariant),
+                  boxShadow: AppColors.cardGlowShadow,
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: Column(
@@ -100,7 +107,8 @@ class _BookingConfirmationPageState extends State<BookingConfirmationPage>
                     AspectRatio(
                       aspectRatio: 16 / 7,
                       child: AdCachedImage(
-                        url: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=600',
+                        url:
+                            'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=600',
                       ),
                     ),
                     Padding(
@@ -131,28 +139,36 @@ class _BookingConfirmationPageState extends State<BookingConfirmationPage>
                           const SizedBox(height: AppSpacing.sm),
                           Row(
                             children: [
-                              const Icon(Icons.calendar_today,
-                                  size: 14, color: AppColors.primary),
+                              const Icon(
+                                Icons.calendar_today,
+                                size: 14,
+                                color: AppColors.primary,
+                              ),
                               const SizedBox(width: 6),
                               Text(
                                 'Oct 24, 2025 • 10:00 AM',
                                 style: GoogleFonts.inter(
-                                    fontSize: 13,
-                                    color: AppColors.onSurfaceVariant),
+                                  fontSize: 13,
+                                  color: AppColors.onSurfaceVariant,
+                                ),
                               ),
                             ],
                           ),
                           const SizedBox(height: 4),
                           Row(
                             children: [
-                              const Icon(Icons.location_on,
-                                  size: 14, color: AppColors.primary),
+                              const Icon(
+                                Icons.location_on,
+                                size: 14,
+                                color: AppColors.primary,
+                              ),
                               const SizedBox(width: 6),
                               Text(
                                 'Downtown Studio, Arts District',
                                 style: GoogleFonts.inter(
-                                    fontSize: 13,
-                                    color: AppColors.onSurfaceVariant),
+                                  fontSize: 13,
+                                  color: AppColors.onSurfaceVariant,
+                                ),
                               ),
                             ],
                           ),
@@ -175,8 +191,10 @@ class _BookingConfirmationPageState extends State<BookingConfirmationPage>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("What happens next?",
-                        style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      "What happens next?",
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     _TimelineStep(
                       icon: Icons.mail_outline,
@@ -210,7 +228,7 @@ class _BookingConfirmationPageState extends State<BookingConfirmationPage>
               const SizedBox(height: AppSpacing.sm),
               SecondaryButton(
                 label: 'View My Bookings',
-                onPressed: () => context.go(RouteNames.projects),
+                onPressed: () => context.go(RouteNames.orders),
               ),
               const SizedBox(height: AppSpacing.xl),
             ],
@@ -251,6 +269,14 @@ class _TimelineStep extends StatelessWidget {
                     ? AppColors.primary
                     : AppColors.primaryContainer20,
                 shape: BoxShape.circle,
+                boxShadow: isCompleted
+                    ? [
+                        BoxShadow(
+                          color: AppColors.primary.withValues(alpha: 0.35),
+                          blurRadius: 8,
+                        ),
+                      ]
+                    : null,
               ),
               child: Icon(
                 icon,
@@ -262,7 +288,9 @@ class _TimelineStep extends StatelessWidget {
               Container(
                 width: 2,
                 height: 32,
-                color: AppColors.outlineVariant,
+                color: isCompleted
+                    ? AppColors.primary
+                    : AppColors.outlineVariant,
               ),
           ],
         ),
@@ -273,13 +301,21 @@ class _TimelineStep extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
-                    style: GoogleFonts.inter(
-                        fontSize: 14, fontWeight: FontWeight.w600)),
+                Text(
+                  title,
+                  style: GoogleFonts.inter(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
                 const SizedBox(height: 2),
-                Text(subtitle,
-                    style: GoogleFonts.inter(
-                        fontSize: 12, color: AppColors.onSurfaceVariant)),
+                Text(
+                  subtitle,
+                  style: GoogleFonts.inter(
+                    fontSize: 12,
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
                 if (!isLast) const SizedBox(height: AppSpacing.md),
               ],
             ),

@@ -3,15 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/routes/route_names.dart';
-import '../../../../core/widgets/ad_app_bar.dart';
-import '../../../../core/widgets/ad_text_field.dart';
-import '../../../../core/widgets/primary_button.dart';
-import '../../../../core/widgets/shutter_arc_background.dart';
+import '../../../../core/widgets/ad_card.dart';
+import '../../../../core/widgets/ad_logo.dart';
+import '../../../../core/widgets/ad_pill_button.dart';
 import '../providers/auth_provider.dart';
-import '../widgets/oauth_buttons_row.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -20,28 +17,20 @@ class LoginPage extends ConsumerStatefulWidget {
   ConsumerState<LoginPage> createState() => _LoginPageState();
 }
 
-class _LoginPageState extends ConsumerState<LoginPage>
-    with SingleTickerProviderStateMixin {
-  late TabController _tabController;
-  final _emailController = TextEditingController();
-  final _phoneController = TextEditingController();
+class _LoginPageState extends ConsumerState<LoginPage> {
+  final _orderIdController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _orderIdFocus = FocusNode();
+  final _passwordFocus = FocusNode();
   bool _obscurePassword = true;
   bool _isLoading = false;
 
   @override
-  void initState() {
-    super.initState();
-    _tabController = TabController(length: 2, vsync: this);
-    _tabController.addListener(() => setState(() {}));
-  }
-
-  @override
   void dispose() {
-    _tabController.dispose();
-    _emailController.dispose();
-    _phoneController.dispose();
+    _orderIdController.dispose();
     _passwordController.dispose();
+    _orderIdFocus.dispose();
+    _passwordFocus.dispose();
     super.dispose();
   }
 
@@ -49,219 +38,264 @@ class _LoginPageState extends ConsumerState<LoginPage>
     setState(() => _isLoading = true);
     await ref
         .read(authProvider.notifier)
-        .login(_emailController.text, _passwordController.text);
-    if (mounted) setState(() => _isLoading = false);
+        .login(_orderIdController.text, _passwordController.text);
+    if (!mounted) return;
+    setState(() => _isLoading = false);
+    context.go(RouteNames.portfolio);
   }
 
   @override
   Widget build(BuildContext context) {
-    final isPhoneTab = _tabController.index == 1;
-
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      appBar: const AdAppBar(showBrandTitle: true, showBackButton: false),
       body: Stack(
         children: [
-          const ShutterArcBackground(),
+          // Top red radial glow
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                gradient: RadialGradient(
+                  center: const Alignment(0, -1),
+                  radius: 0.9,
+                  colors: [
+                    Theme.of(context).colorScheme.primary.withValues(
+                      alpha: isDark ? 0.12 : 0.06,
+                    ),
+                    Colors.transparent,
+                  ],
+                ),
+              ),
+            ),
+          ),
           SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              padding: const EdgeInsets.fromLTRB(20, 50, 20, AppSpacing.xxl),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: AppSpacing.xl),
-
-                  // Camera icon
-                  Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.2),
-                        width: 1,
+                  Center(child: const AdLogo(width: 160)),
+                  const SizedBox(height: 24),
+                  Center(
+                    child: Text(
+                      'Welcome back.',
+                      style: GoogleFonts.inter(
+                        fontSize: 34,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.51,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
-                      color: AppColors.primary.withValues(alpha: 0.05),
-                    ),
-                    child: const Icon(
-                      Icons.photo_camera_outlined,
-                      color: AppColors.primary,
-                      size: 36,
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: 8),
+                  Center(
+                    child: Text(
+                      'Your order awaits.',
+                      style: GoogleFonts.inter(
+                        fontSize: 13,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 36),
 
-                  // Title
-                  Text(
-                    'Welcome Back',
-                    style: Theme.of(context).textTheme.headlineLarge,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Enter the curated world of ADPictures',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.onSurfaceVariant,
+                  AdCard(
+                    padding: const EdgeInsets.all(22),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const _FieldLabel('Order ID'),
+                        const SizedBox(height: 8),
+                        _FieldBox(
+                          leadingIcon: Icons.badge_outlined,
+                          child: TextField(
+                            controller: _orderIdController,
+                            focusNode: _orderIdFocus,
+                            textInputAction: TextInputAction.next,
+                            style: GoogleFonts.robotoMono(
+                              fontSize: 14,
+                              color: Theme.of(context).colorScheme.onSurface,
+                              letterSpacing: 0.7,
+                            ),
+                            decoration: InputDecoration(
+                              isCollapsed: true,
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              hintText: 'ORD-2024-0051',
+                              hintStyle: TextStyle(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant
+                                    .withValues(alpha: 0.5),
+                              ),
+                              contentPadding: EdgeInsets.zero,
+                            ),
+                          ),
                         ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-
-                  // Tab switcher
-                  Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryContainer5,
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                      border: Border.all(color: AppColors.outlineVariant),
-                    ),
-                    child: TabBar(
-                      controller: _tabController,
-                      indicator: BoxDecoration(
-                        color: AppColors.primary,
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                      ),
-                      indicatorSize: TabBarIndicatorSize.tab,
-                      labelColor: AppColors.onPrimary,
-                      unselectedLabelColor: AppColors.onSurfaceVariant,
-                      dividerColor: Colors.transparent,
-                      tabs: const [
-                        Tab(text: 'Email'),
-                        Tab(text: 'Phone'),
+                        const SizedBox(height: 16),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const _FieldLabel('Password'),
+                            GestureDetector(
+                              onTap: () =>
+                                  context.push(RouteNames.forgotPassword),
+                              child: Text(
+                                'Forgot?',
+                                style: GoogleFonts.inter(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        _FieldBox(
+                          leadingIcon: Icons.lock_outline,
+                          trailing: IconButton(
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                            iconSize: 20,
+                            onPressed: () => setState(
+                              () => _obscurePassword = !_obscurePassword,
+                            ),
+                            icon: Icon(
+                              _obscurePassword
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                              color: _obscurePassword
+                                  ? Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant
+                                        .withValues(alpha: 0.5)
+                                  : Theme.of(context).colorScheme.primary,
+                            ),
+                          ),
+                          child: TextField(
+                            controller: _passwordController,
+                            focusNode: _passwordFocus,
+                            obscureText: _obscurePassword,
+                            textInputAction: TextInputAction.done,
+                            onSubmitted: (_) => _login(),
+                            style: GoogleFonts.inter(
+                              fontSize: 14,
+                              color: Theme.of(context).colorScheme.onSurface,
+                              letterSpacing: 0.3,
+                            ),
+                            decoration: InputDecoration(
+                              isCollapsed: true,
+                              border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              hintText: '••••••••',
+                              hintStyle: TextStyle(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant
+                                    .withValues(alpha: 0.5),
+                              ),
+                              contentPadding: EdgeInsets.zero,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 22),
+                        AdPillButton(
+                          label: 'Sign in',
+                          icon: Icons.arrow_forward,
+                          isLoading: _isLoading,
+                          onPressed: _isLoading ? null : _login,
+                        ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.lg),
 
-                  // Email or Phone field
-                  if (!isPhoneTab)
-                    AdTextField(
-                      label: 'Email Address',
-                      hint: 'curator@adpictures.com',
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                    )
-                  else
-                    AdTextField(
-                      label: 'Phone Number',
-                      hint: '+1 (555) 000-0000',
-                      controller: _phoneController,
-                      keyboardType: TextInputType.phone,
-                    ),
-                  const SizedBox(height: AppSpacing.md),
-
-                  // Password with forgot link
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  const SizedBox(height: 22),
+                  Center(
+                    child: RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        style: GoogleFonts.inter(
+                          fontSize: 12,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
                         children: [
-                          Text(
-                            'PASSWORD',
+                          const TextSpan(text: 'New here? '),
+                          TextSpan(
+                            text: 'Contact reception →',
                             style: GoogleFonts.inter(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.onSurfaceVariant,
-                              letterSpacing: 2.0,
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () => context.push(RouteNames.forgotPassword),
-                            child: Text(
-                              'FORGOT?',
-                              style: GoogleFonts.inter(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
-                                letterSpacing: 2.0,
-                              ),
+                              color: Theme.of(context).colorScheme.primary,
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 6),
-                      AdTextField(
-                        hint: '••••••••',
-                        controller: _passwordController,
-                        obscureText: _obscurePassword,
-                        suffixIcon: IconButton(
-                          onPressed: () =>
-                              setState(() => _obscurePassword = !_obscurePassword),
-                          icon: Icon(
-                            _obscurePassword
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                  const SizedBox(height: AppSpacing.lg),
-
-                  // Sign in button
-                  PrimaryButton(
-                    label: 'Sign In',
-                    onPressed: _login,
-                    isLoading: _isLoading,
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-
-                  // Biometric section
-                  Row(
-                    children: [
-                      Expanded(child: Divider(color: AppColors.outlineVariant)),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          'OR BIOMETRIC ACCESS',
-                          style: GoogleFonts.inter(
-                            fontSize: 10,
-                            color: AppColors.onSurfaceVariant,
-                            letterSpacing: 1.5,
-                          ),
-                        ),
-                      ),
-                      Expanded(child: Divider(color: AppColors.outlineVariant)),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                  const OAuthButtonsRow(),
-                  const SizedBox(height: AppSpacing.xl),
-
-                  // Register link
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "Don't have an account? ",
-                        style: GoogleFonts.inter(
-                          fontSize: 14,
-                          color: AppColors.onSurfaceVariant,
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: () => context.push(RouteNames.signUp),
-                        style: TextButton.styleFrom(
-                          padding: EdgeInsets.zero,
-                          minimumSize: Size.zero,
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        ),
-                        child: Text(
-                          'REGISTER',
-                          style: GoogleFonts.inter(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary,
-                            letterSpacing: 2.0,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
                 ],
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FieldLabel extends StatelessWidget {
+  final String text;
+  const _FieldLabel(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: GoogleFonts.inter(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+        letterSpacing: 0.4,
+      ),
+    );
+  }
+}
+
+class _FieldBox extends StatelessWidget {
+  final IconData leadingIcon;
+  final Widget child;
+  final Widget? trailing;
+
+  const _FieldBox({
+    required this.leadingIcon,
+    required this.child,
+    this.trailing,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 52,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.16),
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            leadingIcon,
+            size: 18,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(width: 12),
+          Expanded(child: child),
+          ?trailing,
         ],
       ),
     );

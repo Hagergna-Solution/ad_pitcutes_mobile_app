@@ -27,7 +27,8 @@ class AdAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: Theme.of(context).colorScheme.surface,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
-      leading: leading ??
+      leading:
+          leading ??
           (showBackButton && Navigator.of(context).canPop()
               ? IconButton(
                   onPressed: () => Navigator.of(context).pop(),
@@ -45,8 +46,8 @@ class AdAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             )
           : title != null
-              ? Text(title!)
-              : null,
+          ? Text(title!)
+          : null,
       centerTitle: true,
       actions: actions,
     );

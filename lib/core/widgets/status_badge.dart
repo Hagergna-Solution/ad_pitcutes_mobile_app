@@ -3,7 +3,16 @@ import 'package:google_fonts/google_fonts.dart';
 import '../constants/app_colors.dart';
 import '../constants/app_spacing.dart';
 
-enum BadgeType { signed, paid, pending, approved, revision, selected, inProgress, booked }
+enum BadgeType {
+  signed,
+  paid,
+  pending,
+  approved,
+  revision,
+  selected,
+  inProgress,
+  booked,
+}
 
 class StatusBadge extends StatelessWidget {
   final BadgeType type;

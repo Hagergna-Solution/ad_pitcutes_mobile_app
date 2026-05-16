@@ -20,7 +20,13 @@ class ServiceCatalogPage extends StatefulWidget {
 class _ServiceCatalogPageState extends State<ServiceCatalogPage> {
   final _searchController = TextEditingController();
   int _selectedFilter = 0;
-  static const _filters = ['All Services', 'Weddings', 'Commercial', 'Portrait', 'Events'];
+  static const _filters = [
+    'All Services',
+    'Weddings',
+    'Commercial',
+    'Portrait',
+    'Events',
+  ];
 
   static const _services = [
     (
@@ -28,32 +34,59 @@ class _ServiceCatalogPageState extends State<ServiceCatalogPage> {
       title: 'Wedding Premiere',
       category: 'Weddings',
       price: 'ETB 12,500',
-      description: 'Full-day wedding coverage with 2 photographers and same-day preview.',
-      image: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600',
+      description:
+          'Full-day coverage with 2 photographers, engagement session & premium album.',
+      image:
+          'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600',
     ),
     (
       id: '2',
       title: 'Commercial & Brand',
       category: 'Commercial',
       price: 'ETB 8,500',
-      description: 'Professional product and brand photography for businesses.',
-      image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600',
+      description:
+          'Product, brand identity, and advertising photography for businesses.',
+      image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?w=600',
     ),
     (
       id: '3',
       title: 'Signature Portrait',
       category: 'Portrait',
       price: 'ETB 4,200',
-      description: 'Studio portrait session with professional retouching included.',
-      image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600',
+      description:
+          'Studio portrait session with professional lighting setup and retouching.',
+      image:
+          'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600',
     ),
     (
       id: '4',
       title: 'Event Coverage',
       category: 'Events',
       price: 'ETB 6,000',
-      description: 'Corporate events, conferences, and private celebrations.',
-      image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600',
+      description:
+          'Corporate conferences, award nights, and private celebrations.',
+      image:
+          'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600',
+    ),
+    (
+      id: '5',
+      title: 'Fashion & Editorial',
+      category: 'Commercial',
+      price: 'ETB 9,800',
+      description:
+          'High-concept editorial shoots for magazines, lookbooks, and campaigns.',
+      image:
+          'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600',
+    ),
+    (
+      id: '6',
+      title: 'Outdoor & Lifestyle',
+      category: 'Portrait',
+      price: 'ETB 3,800',
+      description:
+          'Natural-light sessions at curated locations around Addis Ababa.',
+      image:
+          'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600',
     ),
   ];
 
@@ -67,7 +100,9 @@ class _ServiceCatalogPageState extends State<ServiceCatalogPage> {
   Widget build(BuildContext context) {
     final filtered = _selectedFilter == 0
         ? _services
-        : _services.where((s) => s.category == _filters[_selectedFilter]).toList();
+        : _services
+              .where((s) => s.category == _filters[_selectedFilter])
+              .toList();
 
     return Scaffold(
       appBar: const AdAppBar(title: 'Book a Service'),
@@ -99,7 +134,8 @@ class _ServiceCatalogPageState extends State<ServiceCatalogPage> {
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: _filters.length,
-                    separatorBuilder: (context, index) => const SizedBox(width: 8),
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(width: 8),
                     itemBuilder: (context, index) {
                       final isSelected = _selectedFilter == index;
                       return FilterChip(
@@ -109,6 +145,9 @@ class _ServiceCatalogPageState extends State<ServiceCatalogPage> {
                             setState(() => _selectedFilter = index),
                         selectedColor: AppColors.primary,
                         checkmarkColor: AppColors.onPrimary,
+                        side: isSelected
+                            ? BorderSide.none
+                            : const BorderSide(color: AppColors.outlineVariant),
                         labelStyle: GoogleFonts.inter(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -123,19 +162,21 @@ class _ServiceCatalogPageState extends State<ServiceCatalogPage> {
                 const SizedBox(height: AppSpacing.md),
 
                 // Service cards
-                ...filtered.map((service) => Padding(
-                      padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                      child: ServiceCard(
-                        title: service.title,
-                        category: service.category,
-                        priceFrom: service.price,
-                        imageUrl: service.image,
-                        description: service.description,
-                        onSelect: () => context.push(
-                          '${RouteNames.bookings}/catalog/${service.id}',
-                        ),
+                ...filtered.map(
+                  (service) => Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                    child: ServiceCard(
+                      title: service.title,
+                      category: service.category,
+                      priceFrom: service.price,
+                      imageUrl: service.image,
+                      description: service.description,
+                      onSelect: () => context.push(
+                        '${RouteNames.bookings}/catalog/${service.id}',
                       ),
-                    )),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: AppSpacing.bottomNavPadding),
               ],
             ),

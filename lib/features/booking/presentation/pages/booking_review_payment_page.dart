@@ -20,8 +20,7 @@ class BookingReviewPaymentPage extends StatefulWidget {
       _BookingReviewPaymentPageState();
 }
 
-class _BookingReviewPaymentPageState
-    extends State<BookingReviewPaymentPage> {
+class _BookingReviewPaymentPageState extends State<BookingReviewPaymentPage> {
   int _paymentOption = 0; // 0=full, 1=50%
   int _paymentProvider = 1; // 0=chapa, 1=telebirr
 
@@ -40,8 +39,10 @@ class _BookingReviewPaymentPageState
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
               children: [
                 const SizedBox(height: AppSpacing.sm),
-                Text('Your Booking Summary',
-                    style: Theme.of(context).textTheme.titleLarge),
+                Text(
+                  'Your Booking Summary',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
                 const SizedBox(height: AppSpacing.sm),
 
                 // Summary card
@@ -50,6 +51,7 @@ class _BookingReviewPaymentPageState
                     color: Theme.of(context).cardTheme.color,
                     borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                     border: Border.all(color: AppColors.outlineVariant),
+                    boxShadow: AppColors.cardGlowShadow,
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: Column(
@@ -57,21 +59,34 @@ class _BookingReviewPaymentPageState
                       AspectRatio(
                         aspectRatio: 16 / 7,
                         child: AdCachedImage(
-                          url: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600',
+                          url:
+                              'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600',
                         ),
                       ),
                       Padding(
                         padding: const EdgeInsets.all(AppSpacing.md),
                         child: Column(
                           children: [
-                            _DetailRow(icon: Icons.camera_alt_outlined,
-                                label: 'Service', value: 'Professional Photoshoot'),
-                            _DetailRow(icon: Icons.calendar_today_outlined,
-                                label: 'Date', value: 'Oct 24, 2025'),
-                            _DetailRow(icon: Icons.timer_outlined,
-                                label: 'Duration', value: '4 Hours'),
-                            _DetailRow(icon: Icons.location_on_outlined,
-                                label: 'Location', value: 'Bole, Addis Ababa'),
+                            _DetailRow(
+                              icon: Icons.camera_alt_outlined,
+                              label: 'Service',
+                              value: 'Professional Photoshoot',
+                            ),
+                            _DetailRow(
+                              icon: Icons.calendar_today_outlined,
+                              label: 'Date',
+                              value: 'Oct 24, 2025',
+                            ),
+                            _DetailRow(
+                              icon: Icons.timer_outlined,
+                              label: 'Duration',
+                              value: '4 Hours',
+                            ),
+                            _DetailRow(
+                              icon: Icons.location_on_outlined,
+                              label: 'Location',
+                              value: 'Bole, Addis Ababa',
+                            ),
                           ],
                         ),
                       ),
@@ -86,17 +101,22 @@ class _BookingReviewPaymentPageState
                   decoration: BoxDecoration(
                     color: AppColors.primaryContainer5,
                     borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-                    border: Border.all(color: AppColors.outlineVariant),
+                    border: Border.all(
+                      color: AppColors.primary.withValues(alpha: 0.35),
+                    ),
+                    boxShadow: AppColors.cardGlowShadow,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Total Amount',
-                          style: Theme.of(context).textTheme.titleMedium),
+                      Text(
+                        'Total Amount',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                       Text(
                         'ETB 11,850',
                         style: GoogleFonts.inter(
-                          fontSize: 20,
+                          fontSize: 24,
                           fontWeight: FontWeight.w800,
                           color: AppColors.primary,
                         ),
@@ -107,8 +127,10 @@ class _BookingReviewPaymentPageState
                 const SizedBox(height: AppSpacing.md),
 
                 // Payment options
-                Text('Payment Options',
-                    style: Theme.of(context).textTheme.titleLarge),
+                Text(
+                  'Payment Options',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
                 const SizedBox(height: AppSpacing.sm),
                 Row(
                   children: [
@@ -130,8 +152,10 @@ class _BookingReviewPaymentPageState
                 const SizedBox(height: AppSpacing.md),
 
                 // Payment provider
-                Text('Select Provider',
-                    style: Theme.of(context).textTheme.titleLarge),
+                Text(
+                  'Select Provider',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
                 const SizedBox(height: AppSpacing.sm),
                 _ProviderTile(
                   name: 'Chapa Payment',
@@ -160,15 +184,19 @@ class _BookingReviewPaymentPageState
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.info_outline,
-                          color: AppColors.primary, size: 18),
+                      const Icon(
+                        Icons.info_outline,
+                        color: AppColors.primary,
+                        size: 18,
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           'By proceeding, you agree to the service contract terms.',
                           style: GoogleFonts.inter(
-                              fontSize: 12,
-                              color: AppColors.onSurfaceVariant),
+                            fontSize: 12,
+                            color: AppColors.onSurfaceVariant,
+                          ),
                         ),
                       ),
                     ],
@@ -197,8 +225,11 @@ class _DetailRow extends StatelessWidget {
   final String label;
   final String value;
 
-  const _DetailRow(
-      {required this.icon, required this.label, required this.value});
+  const _DetailRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -211,13 +242,17 @@ class _DetailRow extends StatelessWidget {
           Text(
             '$label: ',
             style: GoogleFonts.inter(
-                fontSize: 13, color: AppColors.onSurfaceVariant),
+              fontSize: 13,
+              color: AppColors.onSurfaceVariant,
+            ),
           ),
           Expanded(
             child: Text(
               value,
               style: GoogleFonts.inter(
-                  fontSize: 13, fontWeight: FontWeight.w600),
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -255,6 +290,15 @@ class _PaymentOptionCard extends StatelessWidget {
               color: selected ? AppColors.primary : AppColors.outlineVariant,
               width: selected ? 1.5 : 1,
             ),
+            boxShadow: selected
+                ? [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.20),
+                      blurRadius: 16,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : null,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -262,9 +306,13 @@ class _PaymentOptionCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(title,
-                      style: GoogleFonts.inter(
-                          fontSize: 13, fontWeight: FontWeight.w600)),
+                  Text(
+                    title,
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   _RadioDot(selected: selected),
                 ],
               ),
@@ -305,7 +353,9 @@ class _ProviderTile extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
         decoration: BoxDecoration(
           color: selected
               ? AppColors.primaryContainer20
@@ -315,6 +365,15 @@ class _ProviderTile extends StatelessWidget {
             color: selected ? AppColors.primary : AppColors.outlineVariant,
             width: selected ? 1.5 : 1,
           ),
+          boxShadow: selected
+              ? [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: 0.20),
+                    blurRadius: 16,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
+              : null,
         ),
         child: Row(
           children: [
@@ -324,12 +383,20 @@ class _ProviderTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name,
-                      style: GoogleFonts.inter(
-                          fontSize: 14, fontWeight: FontWeight.w700)),
-                  Text(description,
-                      style: GoogleFonts.inter(
-                          fontSize: 12, color: AppColors.onSurfaceVariant)),
+                  Text(
+                    name,
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    description,
+                    style: GoogleFonts.inter(
+                      fontSize: 12,
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
                 ],
               ),
             ),

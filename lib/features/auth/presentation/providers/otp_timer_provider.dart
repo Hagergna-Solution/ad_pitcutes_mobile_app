@@ -32,6 +32,7 @@ class OtpTimerNotifier extends StateNotifier<int> {
   }
 }
 
-final otpTimerProvider = StateNotifierProvider.autoDispose<OtpTimerNotifier, int>(
-  (ref) => OtpTimerNotifier(),
-);
+final otpTimerProvider =
+    StateNotifierProvider.autoDispose<OtpTimerNotifier, int>(
+      (ref) => OtpTimerNotifier(),
+    );

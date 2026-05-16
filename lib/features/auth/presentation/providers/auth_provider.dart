@@ -5,17 +5,9 @@ class AuthState {
   final String? userId;
   final String? email;
 
-  const AuthState({
-    this.isAuthenticated = false,
-    this.userId,
-    this.email,
-  });
+  const AuthState({this.isAuthenticated = false, this.userId, this.email});
 
-  AuthState copyWith({
-    bool? isAuthenticated,
-    String? userId,
-    String? email,
-  }) {
+  AuthState copyWith({bool? isAuthenticated, String? userId, String? email}) {
     return AuthState(
       isAuthenticated: isAuthenticated ?? this.isAuthenticated,
       userId: userId ?? this.userId,

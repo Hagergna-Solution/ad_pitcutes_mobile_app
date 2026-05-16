@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Request Add-on</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "surface-bright": "#fdf7ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#645a7d",
+                        "tertiary": "#765b00",
+                        "surface": "#fdf7ff",
+                        "on-background": "#1d1b20",
+                        "on-secondary-fixed": "#1f1635",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1d1b20",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-primary-fixed": "#22005d",
+                        "surface-container-low": "#f8f2fa",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdf93",
+                        "primary-fixed-dim": "#cfbcff",
+                        "surface-container-high": "#ece6ee",
+                        "surface-variant": "#e6e0e9",
+                        "primary-fixed": "#e9ddff",
+                        "inverse-on-surface": "#f5eff7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "on-tertiary-container": "#503d00",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "surface-tint": "#6750a4",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "secondary-fixed-dim": "#cdc0e9",
+                        "tertiary-container": "#c9a74d",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#cfbcff",
+                        "primary-container": "#6750a4",
+                        "outline": "#7a7582",
+                        "secondary-fixed": "#e9ddff",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#f2ecf4",
+                        "secondary": "#63597c",
+                        "surface-container-highest": "#e6e0e9",
+                        "surface-dim": "#ded8e0",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fdf7ff",
+                        "primary": "#4f378a",
+                        "outline-variant": "#cbc4d2",
+                        "on-surface-variant": "#494551",
+                        "inverse-surface": "#322f35",
+                        "secondary-container": "#e1d4fd",
+                        "on-primary-container": "#e0d2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-margin": "32px",
+                        "container-padding": "20px",
+                        "stack-gap": "16px",
+                        "unit": "4px",
+                        "inline-gutter": "12px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"],
+                        "h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "h3": ["18px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "500" }],
+                        "h2": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "h1": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-lg">
+<!-- TopAppBar (Transactional - Hidden Nav Shells) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-5 h-16 bg-[#1A1A1A] dark:bg-[#0A0A0A] border-b border-[#333333]">
+<button aria-label="Back" class="text-[#FAF9F7]/60 hover:opacity-80 transition-opacity p-2 -ml-2">
+<span class="material-symbols-outlined" data-icon="close" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<h1 class="text-xl font-bold text-[#FAF9F7] font-['Inter'] tracking-tight absolute left-1/2 -translate-x-1/2">Request Add-on</h1>
+<div class="w-10"></div> <!-- Placeholder for balance -->
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[80px] pb-safe px-container-padding flex flex-col gap-section-margin">
+<!-- Category Selector -->
+<section>
+<h2 class="font-h3 text-h3 mb-stack-gap">What would you like to add?</h2>
+<div class="flex overflow-x-auto no-scrollbar gap-inline-gutter pb-2 -mx-container-padding px-container-padding">
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md border border-transparent shrink-0 transition-colors">Extra photos</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container text-on-surface font-label-md text-label-md border border-outline-variant shrink-0 transition-colors hover:bg-surface-variant">Albums</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container text-on-surface font-label-md text-label-md border border-outline-variant shrink-0 transition-colors hover:bg-surface-variant">Prints</button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full bg-surface-container text-on-surface font-label-md text-label-md border border-outline-variant shrink-0 transition-colors hover:bg-surface-variant">Framing</button>
+</div>
+</section>
+<!-- Form Area -->
+<section class="flex flex-col gap-stack-gap">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="request-details">Describe what you need</label>
+<textarea class="w-full rounded-lg bg-[#F1EFE8] border-transparent focus:border-[#C8963E] focus:ring-0 p-4 font-body-md text-body-md text-on-surface resize-none transition-colors" id="request-details" placeholder="E.g., I'd like 10 additional prints from the main ceremony..." rows="5"></textarea>
+</div>
+<button class="w-full py-3.5 rounded-xl bg-[#C8963E] text-white font-label-md text-label-md uppercase tracking-wider hover:opacity-90 transition-opacity mt-4 flex items-center justify-center gap-2">
+<span>Submit request</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="send">send</span>
+</button>
+</section>
+<!-- Divider -->
+<div class="h-px bg-surface-variant w-full my-2"></div>
+<!-- My Requests Section -->
+<section>
+<div class="flex justify-between items-center mb-stack-gap">
+<h2 class="font-h3 text-h3 text-on-background">My requests</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Recent</span>
+</div>
+<!-- Request Item Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 flex items-center justify-between border border-[#F1EFE8] shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="photo_prints">photo_prints</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-body-md text-body-md font-medium text-on-surface">Add 10 prints</span>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>18 Feb</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-tertiary-container font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="schedule">schedule</span>
+                                Pending
+                            </span>
+</div>
+</div>
+</div>
+<button aria-label="More options" class="text-on-surface-variant hover:text-on-surface transition-colors p-2">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Historic Request Item Card (Resolved) -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 flex items-center justify-between border border-[#F1EFE8] shadow-[0_4px_20px_rgba(0,0,0,0.04)] mt-stack-gap opacity-70">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="album">album</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-body-md text-body-md font-medium text-on-surface">Linen Album Upgrade</span>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>02 Jan</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-[#4CAF50] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle">check_circle</span>
+                                Approved
+                            </span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

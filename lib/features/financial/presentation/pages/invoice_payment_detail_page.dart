@@ -18,7 +18,10 @@ class InvoicePaymentDetailPage extends StatelessWidget {
       appBar: AppBar(
         title: Text('Invoice #$invoiceId'),
         actions: [
-          IconButton(icon: const Icon(Icons.download_outlined), onPressed: () {}),
+          IconButton(
+            icon: const Icon(Icons.download_outlined),
+            onPressed: () {},
+          ),
         ],
       ),
       body: ListView(
@@ -29,7 +32,8 @@ class InvoicePaymentDetailPage extends StatelessWidget {
               AspectRatio(
                 aspectRatio: 21 / 9,
                 child: AdCachedImage(
-                  url: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=800',
+                  url:
+                      'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800',
                 ),
               ),
               Positioned.fill(
@@ -38,7 +42,7 @@ class InvoicePaymentDetailPage extends StatelessWidget {
                     gradient: LinearGradient(
                       colors: [
                         Colors.transparent,
-                        AppColors.backgroundDark.withValues(alpha: 0.9),
+                        Colors.black.withValues(alpha: 0.85),
                       ],
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
@@ -82,8 +86,10 @@ class InvoicePaymentDetailPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Client info
-                Text('Client Information',
-                    style: Theme.of(context).textTheme.titleLarge),
+                Text(
+                  'Client Information',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
                 const SizedBox(height: AppSpacing.sm),
                 _InfoRow(label: 'Client Name', value: 'Sara K.'),
                 _InfoRow(label: 'Client ID', value: 'CLT-2026-0042'),
@@ -91,8 +97,10 @@ class InvoicePaymentDetailPage extends StatelessWidget {
                 const SizedBox(height: AppSpacing.lg),
 
                 // Line items
-                Text('Line Items',
-                    style: Theme.of(context).textTheme.titleLarge),
+                Text(
+                  'Line Items',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
                 const SizedBox(height: AppSpacing.sm),
                 Container(
                   decoration: BoxDecoration(
@@ -108,31 +116,60 @@ class InvoicePaymentDetailPage extends StatelessWidget {
                     },
                     children: [
                       _tableHeader(context),
-                      _tableRow(context, 'Logo Concept & Sketching', '\$1,200.00'),
-                      _tableRow(context, '3D Motion Graphics', '\$2,800.00'),
-                      _tableRow(context, 'Sound Design', '\$500.00'),
+                      _tableRow(
+                        context,
+                        'Full-Day Wedding Coverage (2 photographers)',
+                        'ETB 14,500',
+                      ),
+                      _tableRow(
+                        context,
+                        'Engagement Session (pre-shoot)',
+                        'ETB 3,500',
+                      ),
+                      _tableRow(
+                        context,
+                        'Premium Album Design & Print (40 pages)',
+                        'ETB 4,500',
+                      ),
                       _tableDivider(),
-                      _tableRow(context, 'Subtotal', '\$4,500.00', isBold: false),
-                      _tableRow(context, 'Paid to Date', '-\$2,000.00', isNegative: true),
-                      _tableRow(context, 'Balance Due', '\$2,500.00', isPrimary: true),
+                      _tableRow(
+                        context,
+                        'Subtotal',
+                        'ETB 22,500',
+                        isBold: false,
+                      ),
+                      _tableRow(
+                        context,
+                        'Deposit Paid',
+                        '-ETB 11,250',
+                        isNegative: true,
+                      ),
+                      _tableRow(
+                        context,
+                        'Balance Due',
+                        'ETB 11,250',
+                        isPrimary: true,
+                      ),
                     ],
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
 
                 // Payment history
-                Text('Payment History',
-                    style: Theme.of(context).textTheme.titleLarge),
+                Text(
+                  'Payment History',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
                 const SizedBox(height: AppSpacing.sm),
                 ExpansionTile(
                   title: const Text('View Payment History'),
                   initiallyExpanded: false,
                   children: [
                     ListTile(
-                      title: const Text('Initial Deposit'),
-                      subtitle: const Text('Oct 12, 2025'),
+                      title: const Text('50% Deposit — Booking Confirmed'),
+                      subtitle: const Text('12 Feb 2025'),
                       trailing: Text(
-                        '\$2,000.00',
+                        'ETB 11,250',
                         style: GoogleFonts.inter(
                           fontWeight: FontWeight.w700,
                           color: AppColors.statusGreen,
@@ -140,10 +177,10 @@ class InvoicePaymentDetailPage extends StatelessWidget {
                       ),
                     ),
                     ListTile(
-                      title: const Text('Final Payment'),
-                      subtitle: const Text('Scheduled Nov 15, 2025'),
+                      title: const Text('Final Balance — Due on Delivery'),
+                      subtitle: const Text('Scheduled 15 Mar 2025'),
                       trailing: Text(
-                        '\$2,500.00',
+                        'ETB 11,250',
                         style: GoogleFonts.inter(
                           fontWeight: FontWeight.w700,
                           color: AppColors.onSurfaceVariant,
@@ -159,13 +196,18 @@ class InvoicePaymentDetailPage extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.lock_outline,
-                          size: 12, color: AppColors.onSurfaceVariant),
+                      const Icon(
+                        Icons.lock_outline,
+                        size: 12,
+                        color: AppColors.onSurfaceVariant,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         'Secured by 256-bit SSL encryption',
                         style: GoogleFonts.inter(
-                            fontSize: 11, color: AppColors.onSurfaceVariant),
+                          fontSize: 11,
+                          color: AppColors.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ),
@@ -178,7 +220,7 @@ class InvoicePaymentDetailPage extends StatelessWidget {
       ),
       bottomNavigationBar: StickyBottomBar(
         child: PrimaryButton(
-          label: 'Pay Balance Now — \$2,500.00',
+          label: 'Pay Balance — ETB 11,250',
           icon: Icons.payment_outlined,
           onPressed: () {},
         ),
@@ -194,20 +236,26 @@ class InvoicePaymentDetailPage extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.all(12),
-          child: Text('Description',
-              style: GoogleFonts.inter(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.onSurfaceVariant)),
+          child: Text(
+            'Description',
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.all(12),
-          child: Text('Amount',
-              textAlign: TextAlign.right,
-              style: GoogleFonts.inter(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.onSurfaceVariant)),
+          child: Text(
+            'Amount',
+            textAlign: TextAlign.right,
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
         ),
       ],
     );
@@ -224,16 +272,23 @@ class InvoicePaymentDetailPage extends StatelessWidget {
     return TableRow(
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: AppColors.outlineVariant.withValues(alpha: 0.5)),
+          bottom: BorderSide(
+            color: AppColors.outlineVariant.withValues(alpha: 0.5),
+          ),
         ),
       ),
       children: [
         Padding(
           padding: const EdgeInsets.all(12),
-          child: Text(label,
-              style: GoogleFonts.inter(
-                  fontSize: 13,
-                  fontWeight: isBold || isPrimary ? FontWeight.w600 : FontWeight.w400)),
+          child: Text(
+            label,
+            style: GoogleFonts.inter(
+              fontSize: 13,
+              fontWeight: isBold || isPrimary
+                  ? FontWeight.w600
+                  : FontWeight.w400,
+            ),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.all(12),
@@ -246,8 +301,8 @@ class InvoicePaymentDetailPage extends StatelessWidget {
               color: isPrimary
                   ? AppColors.primary
                   : isNegative
-                      ? AppColors.statusGreen
-                      : null,
+                  ? AppColors.statusGreen
+                  : null,
             ),
           ),
         ),
@@ -280,11 +335,14 @@ class _InfoRow extends StatelessWidget {
           Text(
             '$label: ',
             style: GoogleFonts.inter(
-                fontSize: 13, color: AppColors.onSurfaceVariant),
+              fontSize: 13,
+              color: AppColors.onSurfaceVariant,
+            ),
           ),
-          Text(value,
-              style: GoogleFonts.inter(
-                  fontSize: 13, fontWeight: FontWeight.w600)),
+          Text(
+            value,
+            style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600),
+          ),
         ],
       ),
     );

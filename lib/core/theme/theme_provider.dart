@@ -6,24 +6,31 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
   static const _key = 'theme_mode';
 
   @override
-  ThemeMode build() => ThemeMode.dark;
+  ThemeMode build() => ThemeMode.system;
 
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
     final stored = prefs.getString(_key);
     if (stored == 'light') {
       state = ThemeMode.light;
-    } else if (stored == 'system') {
-      state = ThemeMode.system;
-    } else {
+    } else if (stored == 'dark') {
       state = ThemeMode.dark;
+    } else {
+      // Default: follow system preference
+      state = ThemeMode.system;
     }
   }
 
   Future<void> toggle() async {
-    state = state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    // Cycle: system → dark → light → system
+    final next = switch (state) {
+      ThemeMode.system => ThemeMode.dark,
+      ThemeMode.dark => ThemeMode.light,
+      ThemeMode.light => ThemeMode.system,
+    };
+    state = next;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_key, state == ThemeMode.dark ? 'dark' : 'light');
+    await prefs.setString(_key, next.name);
   }
 
   Future<void> setMode(ThemeMode mode) async {

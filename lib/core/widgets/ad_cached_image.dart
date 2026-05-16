@@ -27,14 +27,12 @@ class AdCachedImage extends StatelessWidget {
             width: width,
             height: height,
             fit: fit,
-            placeholder: (context, url) => ShimmerLoader(
-              width: width,
-              height: height,
-            ),
+            placeholder: (context, url) =>
+                ShimmerLoader(width: width, height: height),
             errorWidget: (context, url, error) => Container(
               width: width,
               height: height,
-              color: AppColors.surfaceContainerDark,
+              color: AppColors.surfaceContainerHighest,
               child: const Icon(
                 Icons.broken_image_outlined,
                 color: AppColors.onSurfaceVariant,
@@ -45,7 +43,7 @@ class AdCachedImage extends StatelessWidget {
         : Container(
             width: width,
             height: height,
-            color: AppColors.surfaceContainerDark,
+            color: AppColors.surfaceContainerHighest,
             child: const Icon(
               Icons.image_outlined,
               color: AppColors.onSurfaceVariant,

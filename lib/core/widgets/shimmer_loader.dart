@@ -7,12 +7,7 @@ class ShimmerLoader extends StatefulWidget {
   final double? height;
   final BorderRadius? borderRadius;
 
-  const ShimmerLoader({
-    super.key,
-    this.width,
-    this.height,
-    this.borderRadius,
-  });
+  const ShimmerLoader({super.key, this.width, this.height, this.borderRadius});
 
   @override
   State<ShimmerLoader> createState() => _ShimmerLoaderState();
@@ -48,20 +43,21 @@ class _ShimmerLoaderState extends State<ShimmerLoader>
           width: widget.width,
           height: widget.height,
           decoration: BoxDecoration(
-            borderRadius: widget.borderRadius ??
+            borderRadius:
+                widget.borderRadius ??
                 BorderRadius.circular(AppSpacing.radiusMd),
             gradient: LinearGradient(
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
               colors: [
-                AppColors.surfaceContainerDark,
+                AppColors.surfaceContainerHighest,
                 Color.lerp(
-                      AppColors.surfaceContainerDark,
-                      AppColors.surfaceVariantDark,
+                      AppColors.surfaceContainerHighest,
+                      AppColors.surfaceContainerHigh,
                       _animation.value,
                     ) ??
-                    AppColors.surfaceVariantDark,
-                AppColors.surfaceContainerDark,
+                    AppColors.surfaceContainerHigh,
+                AppColors.surfaceContainerHighest,
               ],
             ),
           ),

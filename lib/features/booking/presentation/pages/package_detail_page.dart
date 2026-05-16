@@ -28,8 +28,28 @@ class PackageDetailPage extends StatelessWidget {
               icon: const Icon(Icons.arrow_back_ios_new, size: 20),
             ),
             flexibleSpace: FlexibleSpaceBar(
-              background: AdCachedImage(
-                url: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800',
+              background: Stack(
+                fit: StackFit.expand,
+                children: [
+                  AdCachedImage(
+                    url:
+                        'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800',
+                  ),
+                  Positioned.fill(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.transparent,
+                            Colors.black.withValues(alpha: 0.45),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -42,17 +62,25 @@ class PackageDetailPage extends StatelessWidget {
                   // Rating row
                   Row(
                     children: [
-                      const Icon(Icons.star, color: AppColors.primary, size: 16),
+                      const Icon(
+                        Icons.star,
+                        color: AppColors.primary,
+                        size: 16,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         '4.8',
                         style: GoogleFonts.inter(
-                            fontWeight: FontWeight.w700, fontSize: 14),
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
                       ),
                       Text(
                         ' (124 reviews)',
                         style: GoogleFonts.inter(
-                            fontSize: 13, color: AppColors.onSurfaceVariant),
+                          fontSize: 13,
+                          color: AppColors.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ),
@@ -69,7 +97,10 @@ class PackageDetailPage extends StatelessWidget {
                     children: [
                       _Tag(icon: Icons.timer_outlined, label: '3 Hours'),
                       const SizedBox(width: AppSpacing.sm),
-                      _Tag(icon: Icons.location_on_outlined, label: 'In-Studio'),
+                      _Tag(
+                        icon: Icons.location_on_outlined,
+                        label: 'In-Studio',
+                      ),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.sm),
@@ -96,24 +127,34 @@ class PackageDetailPage extends StatelessWidget {
                     'Online gallery delivery',
                     'Print release license',
                     'Same-day preview (10 photos)',
-                  ].map((item) => Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.check_circle,
-                                color: AppColors.primary, size: 18),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(item,
-                                  style: Theme.of(context).textTheme.bodyMedium),
+                  ].map(
+                    (item) => Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.check_circle,
+                            color: AppColors.primary,
+                            size: 18,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              item,
+                              style: Theme.of(context).textTheme.bodyMedium,
                             ),
-                          ],
-                        ),
-                      )),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: AppSpacing.lg),
 
                   // Add-ons
-                  Text('Add-Ons', style: Theme.of(context).textTheme.titleLarge),
+                  Text(
+                    'Add-Ons',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                   const SizedBox(height: AppSpacing.sm),
                   SizedBox(
                     height: 100,
@@ -130,17 +171,18 @@ class PackageDetailPage extends StatelessWidget {
                   const SizedBox(height: AppSpacing.lg),
 
                   // Description
-                  Text('About This Package',
-                      style: Theme.of(context).textTheme.titleLarge),
+                  Text(
+                    'About This Package',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
                     'Our Wedding Premiere package captures every precious moment of your special day. '
                     'Our certified photographers bring years of experience in wedding photography, '
                     'ensuring timeless images you will treasure forever.',
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(height: 1.6),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(height: 1.6),
                   ),
                   const SizedBox(height: 100),
                 ],
@@ -159,7 +201,9 @@ class PackageDetailPage extends StatelessWidget {
                 Text(
                   'Total from',
                   style: GoogleFonts.inter(
-                      fontSize: 12, color: AppColors.onSurfaceVariant),
+                    fontSize: 12,
+                    color: AppColors.onSurfaceVariant,
+                  ),
                 ),
                 Text(
                   'ETB 8,500',
@@ -175,8 +219,9 @@ class PackageDetailPage extends StatelessWidget {
             Expanded(
               child: PrimaryButton(
                 label: 'Check Availability',
-                onPressed: () =>
-                    context.push('${RouteNames.bookings}/${RouteNames.dateSlot}'),
+                onPressed: () => context.push(
+                  '${RouteNames.bookings}/${RouteNames.dateSlot}',
+                ),
               ),
             ),
           ],
@@ -199,7 +244,7 @@ class _Tag extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.primaryContainer5,
         borderRadius: BorderRadius.circular(AppSpacing.radiusFull),
-        border: Border.all(color: AppColors.outlineVariant),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.35)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -209,9 +254,10 @@ class _Tag extends StatelessWidget {
           Text(
             label,
             style: GoogleFonts.inter(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: AppColors.onSurface),
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.onSurface,
+            ),
           ),
         ],
       ),
@@ -235,20 +281,25 @@ class _AddOnCard extends StatelessWidget {
         color: AppColors.primaryContainer5,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         border: Border.all(color: AppColors.outlineVariant),
+        boxShadow: AppColors.cardGlowShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(label,
-              style: GoogleFonts.inter(
-                  fontSize: 13, fontWeight: FontWeight.w600)),
+          Text(
+            label,
+            style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600),
+          ),
           const SizedBox(height: 4),
-          Text(price,
-              style: GoogleFonts.inter(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.primary)),
+          Text(
+            price,
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: AppColors.primary,
+            ),
+          ),
         ],
       ),
     );

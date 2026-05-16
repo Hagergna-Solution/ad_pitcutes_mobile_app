@@ -37,7 +37,8 @@ class ImageAnnotationPage extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 AdCachedImage(
-                  url: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800',
+                  url:
+                      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800',
                 ),
                 // Watermark overlay
                 const _WatermarkOverlay(),
@@ -78,14 +79,21 @@ class ImageAnnotationPage extends StatelessWidget {
                   // Header
                   Padding(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+                      horizontal: AppSpacing.md,
+                      vertical: AppSpacing.sm,
+                    ),
                     child: Row(
                       children: [
-                        const Icon(Icons.chat_bubble_outline,
-                            color: AppColors.primary, size: 18),
+                        const Icon(
+                          Icons.chat_bubble_outline,
+                          color: AppColors.primary,
+                          size: 18,
+                        ),
                         const SizedBox(width: 8),
-                        Text('Comments',
-                            style: Theme.of(context).textTheme.titleMedium),
+                        Text(
+                          'Comments',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
                       ],
                     ),
                   ),
@@ -99,13 +107,15 @@ class ImageAnnotationPage extends StatelessWidget {
                       children: [
                         _CommentTile(
                           name: 'Sara K.',
-                          message: 'Could we get a slightly warmer tone on this one?',
+                          message:
+                              'Could we get a slightly warmer tone on this one?',
                           time: '2h ago',
                           isPhotographer: false,
                         ),
                         _CommentTile(
                           name: 'Marcus A.',
-                          message: 'Noted! I will adjust the temperature in the edit.',
+                          message:
+                              'Noted! I will adjust the temperature in the edit.',
                           time: '1h ago',
                           isPhotographer: true,
                         ),
@@ -128,8 +138,10 @@ class ImageAnnotationPage extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.add_circle_outline,
-                            color: AppColors.primary),
+                        const Icon(
+                          Icons.add_circle_outline,
+                          color: AppColors.primary,
+                        ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: TextField(
@@ -137,16 +149,20 @@ class ImageAnnotationPage extends StatelessWidget {
                               hintText: 'Add a comment or pin...',
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(999),
-                                borderSide:
-                                    const BorderSide(color: AppColors.outlineVariant),
+                                borderSide: const BorderSide(
+                                  color: AppColors.outlineVariant,
+                                ),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(999),
-                                borderSide:
-                                    const BorderSide(color: AppColors.outlineVariant),
+                                borderSide: const BorderSide(
+                                  color: AppColors.outlineVariant,
+                                ),
                               ),
                               contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 10),
+                                horizontal: 16,
+                                vertical: 10,
+                              ),
                               isDense: true,
                             ),
                           ),
@@ -154,7 +170,10 @@ class ImageAnnotationPage extends StatelessWidget {
                         const SizedBox(width: 8),
                         IconButton(
                           onPressed: () {},
-                          icon: const Icon(Icons.send, color: AppColors.primary),
+                          icon: const Icon(
+                            Icons.send,
+                            color: AppColors.primary,
+                          ),
                         ),
                       ],
                     ),
@@ -174,11 +193,7 @@ class _WatermarkOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: CustomPaint(
-        painter: _WatermarkPainter(),
-      ),
-    );
+    return IgnorePointer(child: CustomPaint(painter: _WatermarkPainter()));
   }
 }
 
@@ -257,13 +272,17 @@ class _CommentTile extends StatelessWidget {
                     Text(
                       name,
                       style: GoogleFonts.inter(
-                          fontSize: 13, fontWeight: FontWeight.w700),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     if (isPhotographer) ...[
                       const SizedBox(width: 6),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 1),
+                          horizontal: 6,
+                          vertical: 1,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.primaryContainer20,
                           borderRadius: BorderRadius.circular(4),
@@ -271,10 +290,11 @@ class _CommentTile extends StatelessWidget {
                         child: Text(
                           'PHOTOGRAPHER',
                           style: GoogleFonts.inter(
-                              fontSize: 8,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1,
-                              color: AppColors.primary),
+                            fontSize: 8,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 1,
+                            color: AppColors.primary,
+                          ),
                         ),
                       ),
                     ],
@@ -282,7 +302,9 @@ class _CommentTile extends StatelessWidget {
                     Text(
                       time,
                       style: GoogleFonts.inter(
-                          fontSize: 11, color: AppColors.onSurfaceVariant),
+                        fontSize: 11,
+                        color: AppColors.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),
@@ -290,7 +312,9 @@ class _CommentTile extends StatelessWidget {
                 Text(
                   message,
                   style: GoogleFonts.inter(
-                      fontSize: 13, color: AppColors.onSurfaceVariant),
+                    fontSize: 13,
+                    color: AppColors.onSurfaceVariant,
+                  ),
                 ),
               ],
             ),

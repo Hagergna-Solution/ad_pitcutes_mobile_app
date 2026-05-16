@@ -15,6 +15,7 @@ class AppSpacing {
   static const double radiusLg = 12.0;
   static const double radiusXl = 16.0;
   static const double radiusFull = 999.0;
+  static const double radiusInput = 10.0;
 
   // --- Bottom nav height (padding for scrollable content) ---
   static const double bottomNavHeight = 80.0;

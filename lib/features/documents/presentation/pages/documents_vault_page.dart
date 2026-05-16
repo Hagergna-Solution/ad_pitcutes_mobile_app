@@ -33,9 +33,7 @@ class _DocumentsVaultPageState extends State<DocumentsVaultPage>
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Documents'),
-        actions: [
-          IconButton(icon: const Icon(Icons.search), onPressed: () {}),
-        ],
+        actions: [IconButton(icon: const Icon(Icons.search), onPressed: () {})],
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,
@@ -137,13 +135,18 @@ class _DocumentsList extends StatelessWidget {
                               color: AppColors.primaryContainer20,
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: Icon(doc.icon,
-                                color: AppColors.primary, size: 20),
+                            child: Icon(
+                              doc.icon,
+                              color: AppColors.primary,
+                              size: 20,
+                            ),
                           ),
                           title: Text(
                             doc.name,
                             style: GoogleFonts.inter(
-                                fontSize: 13, fontWeight: FontWeight.w500),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                           trailing: StatusBadge(type: doc.badge),
                           onTap: () {},

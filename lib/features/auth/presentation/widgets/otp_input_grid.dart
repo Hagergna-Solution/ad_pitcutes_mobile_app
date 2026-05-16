@@ -7,11 +7,7 @@ class OtpInputGrid extends StatefulWidget {
   final ValueChanged<String> onCompleted;
   final int length;
 
-  const OtpInputGrid({
-    super.key,
-    required this.onCompleted,
-    this.length = 6,
-  });
+  const OtpInputGrid({super.key, required this.onCompleted, this.length = 6});
 
   @override
   State<OtpInputGrid> createState() => _OtpInputGridState();
@@ -26,6 +22,9 @@ class _OtpInputGridState extends State<OtpInputGrid> {
     super.initState();
     _controllers = List.generate(widget.length, (_) => TextEditingController());
     _focusNodes = List.generate(widget.length, (_) => FocusNode());
+    for (final node in _focusNodes) {
+      node.addListener(() => setState(() {}));
+    }
   }
 
   @override
@@ -67,6 +66,17 @@ class _OtpInputGridState extends State<OtpInputGrid> {
           width: 48,
           height: 56,
           margin: const EdgeInsets.symmetric(horizontal: 4),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+            boxShadow: _focusNodes[index].hasFocus
+                ? [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.25),
+                      blurRadius: 12,
+                    ),
+                  ]
+                : null,
+          ),
           child: KeyboardListener(
             focusNode: FocusNode(),
             onKeyEvent: (event) => _onKeyEvent(index, event),
@@ -96,7 +106,10 @@ class _OtpInputGridState extends State<OtpInputGrid> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                  borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+                  borderSide: const BorderSide(
+                    color: AppColors.primary,
+                    width: 1.5,
+                  ),
                 ),
               ),
               onChanged: (value) => _onChanged(index, value),

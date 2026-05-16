@@ -64,9 +64,15 @@ class _DateSlotSelectionPageState extends State<DateSlotSelectionPage> {
                     });
                   },
                   calendarStyle: CalendarStyle(
-                    selectedDecoration: const BoxDecoration(
+                    selectedDecoration: BoxDecoration(
                       color: AppColors.primary,
                       shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primary.withValues(alpha: 0.35),
+                          blurRadius: 8,
+                        ),
+                      ],
                     ),
                     todayDecoration: BoxDecoration(
                       color: AppColors.primaryContainer20,
@@ -96,10 +102,14 @@ class _DateSlotSelectionPageState extends State<DateSlotSelectionPage> {
                       fontSize: 16,
                       color: Theme.of(context).colorScheme.onSurface,
                     ),
-                    leftChevronIcon: const Icon(Icons.chevron_left,
-                        color: AppColors.primary),
-                    rightChevronIcon: const Icon(Icons.chevron_right,
-                        color: AppColors.primary),
+                    leftChevronIcon: const Icon(
+                      Icons.chevron_left,
+                      color: AppColors.primary,
+                    ),
+                    rightChevronIcon: const Icon(
+                      Icons.chevron_right,
+                      color: AppColors.primary,
+                    ),
                   ),
                   daysOfWeekStyle: DaysOfWeekStyle(
                     weekdayStyle: GoogleFonts.inter(
@@ -116,8 +126,10 @@ class _DateSlotSelectionPageState extends State<DateSlotSelectionPage> {
                 ),
                 const SizedBox(height: AppSpacing.lg),
 
-                Text('Available Slots',
-                    style: Theme.of(context).textTheme.titleLarge),
+                Text(
+                  'Available Slots',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
                 const SizedBox(height: AppSpacing.sm),
 
                 GridView.builder(
@@ -139,49 +151,63 @@ class _DateSlotSelectionPageState extends State<DateSlotSelectionPage> {
                       onTap: isBooked
                           ? null
                           : () => setState(() => _selectedSlot = slot.time),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? AppColors.primary
-                              : isBooked
-                                  ? AppColors.primaryContainer5
-                                  : AppColors.primaryContainer5,
-                          borderRadius:
-                              BorderRadius.circular(AppSpacing.radiusMd),
-                          border: Border.all(
+                      child: Opacity(
+                        opacity: isBooked ? 0.5 : 1.0,
+                        child: Container(
+                          decoration: BoxDecoration(
                             color: isSelected
                                 ? AppColors.primary
-                                : AppColors.outlineVariant,
-                          ),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              slot.time,
-                              style: GoogleFonts.inter(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w700,
-                                color: isSelected
-                                    ? AppColors.onPrimary
-                                    : isBooked
-                                        ? AppColors.onSurfaceVariant
-                                        : AppColors.onSurface,
-                                decoration: isBooked
-                                    ? TextDecoration.lineThrough
-                                    : null,
-                              ),
+                                : isBooked
+                                ? AppColors.surfaceContainerHighest
+                                : AppColors.primaryContainer5,
+                            borderRadius: BorderRadius.circular(
+                              AppSpacing.radiusMd,
                             ),
-                            if (slot.status == SlotStatus.limited)
+                            border: Border.all(
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : AppColors.outlineVariant,
+                            ),
+                            boxShadow: isSelected
+                                ? [
+                                    BoxShadow(
+                                      color: AppColors.primary.withValues(
+                                        alpha: 0.35,
+                                      ),
+                                      blurRadius: 12,
+                                    ),
+                                  ]
+                                : null,
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
                               Text(
-                                '1 Left',
+                                slot.time,
                                 style: GoogleFonts.inter(
-                                  fontSize: 9,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w700,
-                                  color: AppColors.statusOrange,
+                                  color: isSelected
+                                      ? AppColors.onPrimary
+                                      : isBooked
+                                      ? AppColors.onSurfaceVariant
+                                      : AppColors.onSurface,
+                                  decoration: isBooked
+                                      ? TextDecoration.lineThrough
+                                      : null,
                                 ),
                               ),
-                          ],
+                              if (slot.status == SlotStatus.limited)
+                                Text(
+                                  '1 Left',
+                                  style: GoogleFonts.inter(
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.statusOrange,
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     );
@@ -198,7 +224,8 @@ class _DateSlotSelectionPageState extends State<DateSlotSelectionPage> {
           label: 'Continue',
           onPressed: _selectedSlot != null
               ? () => context.push(
-                  '${RouteNames.bookings}/${RouteNames.reviewPayment}')
+                  '${RouteNames.bookings}/${RouteNames.reviewPayment}',
+                )
               : null,
           icon: Icons.arrow_forward,
         ),

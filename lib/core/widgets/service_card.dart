@@ -30,6 +30,7 @@ class ServiceCard extends StatelessWidget {
         color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
         border: Border.all(color: AppColors.outlineVariant),
+        boxShadow: AppColors.cardGlowShadow,
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
