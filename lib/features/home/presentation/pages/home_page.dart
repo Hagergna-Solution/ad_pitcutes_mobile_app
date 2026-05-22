@@ -459,7 +459,7 @@ class _EventRow extends StatelessWidget {
         border: Border.all(
           color: expanded
               ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.3)
-              : AppColors.cardBorderSoft,
+              : Theme.of(context).colorScheme.outlineVariant,
         ),
       ),
       child: Material(

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_colors.dart';
 import '../constants/app_spacing.dart';
 
 /// Card surface used throughout the AD Pictures portal.
@@ -48,7 +47,7 @@ class AdCard extends StatelessWidget {
         border: Border.all(
           color: accent
               ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.3)
-              : AppColors.cardBorderSoft,
+              : Theme.of(context).colorScheme.outlineVariant,
           width: 1,
           style: borderStyle,
         ),

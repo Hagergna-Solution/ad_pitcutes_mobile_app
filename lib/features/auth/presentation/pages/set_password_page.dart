@@ -251,9 +251,10 @@ class _StrengthMeter extends StatelessWidget {
   const _StrengthMeter({required this.strength});
 
   Color _segmentColor(BuildContext context, int index) {
-    if (index >= strength)
+    if (index >= strength) {
       return (Theme.of(context).dividerTheme.color ??
           Theme.of(context).colorScheme.outlineVariant);
+    }
     if (strength == 1) return Theme.of(context).colorScheme.primary;
     if (strength == 2) return AppColors.statusProgress;
     return AppColors.statusComplete;

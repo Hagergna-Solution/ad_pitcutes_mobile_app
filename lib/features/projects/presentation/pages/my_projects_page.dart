@@ -274,7 +274,9 @@ class _ProjectHero extends StatelessWidget {
             color:
                 (Theme.of(context).cardTheme.color ??
                 Theme.of(context).colorScheme.surfaceContainerHighest),
-            border: Border.all(color: AppColors.cardBorderSoft),
+            border: Border.all(
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
             borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
           ),
           child: Column(
